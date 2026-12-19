@@ -2,7 +2,7 @@
   "name": "TEKRISE - AI Tennis Swing Analysis",
   "short_name": "TEKRISE",
   "description": "AI tennis swing analysis for players and coaches. Record a swing, get clear technique feedback, follow drills, and track progress.",
-  "start_url": "/",
+  "start_url": "/#app-home",
   "display": "standalone",
   "background_color": "#fafaf7",
   "theme_color": "#a2d147",

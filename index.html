@@ -1,1740 +1,230 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-AU">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TEKRISE - AI Tennis Swing Analysis App for Players and Coaches</title>
-<meta name="description" content="TEKRISE is an AI tennis swing analysis app for players and coaches. Record or upload a swing, get clear technique feedback, follow drills, and track progress.">
-<meta name="keywords" content="AI tennis app, tennis swing analysis, tennis technique feedback, tennis coaching app, tennis drills, tennis training app">
-<meta name="author" content="TEKRISE">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#a2d147">
-<link rel="canonical" href="https://tennis.tekrise.app/">
-<meta property="og:site_name" content="TEKRISE">
-<meta property="og:title" content="TEKRISE - AI Tennis Swing Analysis App">
-<meta property="og:description" content="Record or upload your tennis swing, get clear AI technique feedback, follow drills, and track progress over time.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://tennis.tekrise.app/">
-<meta property="og:image" content="https://tennis.tekrise.app/images/og-card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="en_US">
-<meta property="og:image:alt" content="TEKRISE tennis swing analysis results screen">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TEKRISE - AI Tennis Swing Analysis App">
-<meta name="twitter:description" content="Record your tennis swing, get clear AI technique feedback, follow drills, and track progress.">
-<meta name="twitter:image" content="https://tennis.tekrise.app/images/og-card.jpg">
-<meta name="twitter:image:alt" content="TEKRISE tennis swing analysis results screen">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/vendor/fonts.css">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-:root{
-  --cream:#fafaf7; --cream2:#f0eee5;
-  --ink:#0a0e0a; --ink-soft:#3a3e3a;
-  --ink-fog:rgba(10,14,10,0.5); --ink-fog2:rgba(10,14,10,0.18); --ink-fog3:rgba(10,14,10,0.08);
-  --lime:#a2d147; --tangerine:#ff6b1a; --mint:#00c896; --coral:#ff4a5e;
-}
-html{scroll-behavior:smooth;}
-body{background:var(--cream);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
-
-/* ── NAV ── */
-nav{
-  position:sticky;top:0;z-index:100;
-  height:72px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 56px;background:var(--cream);border-bottom:1px solid var(--ink-fog2);
-}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.nav-logo-mark{
-  width:30px;height:30px;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-.nav-logo-mark span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;color:var(--lime);transform:translate(-1px,-1px);}
-.nav-wordmark{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;letter-spacing:0.12em;color:var(--ink);}
-.nav-links{display:flex;align-items:center;gap:32px;}
-.nav-links a{font-size:14px;font-weight:500;color:var(--ink-soft);text-decoration:none;letter-spacing:-0.005em;transition:color .15s;}
-.nav-links a:hover{color:var(--ink);}
-.mobile-menu-btn{display:none;align-items:center;justify-content:center;width:42px;height:42px;background:var(--ink);border:0;border-radius:2px;cursor:pointer;flex-shrink:0;}
-.mobile-menu-btn span{position:relative;display:block;width:18px;height:2px;background:var(--lime);transition:background .15s;}
-.mobile-menu-btn span::before,.mobile-menu-btn span::after{content:'';position:absolute;left:0;width:18px;height:2px;background:var(--lime);transition:transform .15s,top .15s;}
-.mobile-menu-btn span::before{top:-6px;}
-.mobile-menu-btn span::after{top:6px;}
-.mobile-nav{display:none;}
-.nav-right{display:flex;align-items:center;gap:22px;}
-.nav-signin{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);letter-spacing:0.08em;cursor:pointer;}
-.btn-primary{
-  display:inline-flex;align-items:center;gap:8px;
-  background:var(--ink);color:var(--lime);
-  padding:10px 18px;border:none;cursor:pointer;
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.12em;
-  border-radius:2px;text-decoration:none;transition:opacity .15s;
-}
-.btn-primary:hover{opacity:.85;}
-
-/* ── HERO ── */
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 72px - 56px);}
-.hero-left{padding:72px 56px;display:flex;flex-direction:column;justify-content:space-between;}
-.hero-eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;
-  padding:7px 12px;border:1px solid var(--ink);border-radius:2px;margin-bottom:28px;
-}
-.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--tangerine);}
-h1{
-  font-family:'Barlow Condensed',sans-serif;font-weight:900;
-  font-size:clamp(72px,10vw,148px);line-height:.86;letter-spacing:-0.025em;
-  margin:0 0 32px;
-}
-h1 .hl{background:var(--lime);padding:0 16px 0 12px;margin-left:-4px;display:inline-block;line-height:.96;}
-.hero-sub{font-size:18px;font-weight:400;line-height:1.5;color:var(--ink-soft);letter-spacing:-0.005em;max-width:480px;margin-bottom:36px;}
-.hero-sub strong{color:var(--ink);font-weight:600;}
-.hero-ctas{display:flex;gap:12px;align-items:center;margin-bottom:18px;}
-.btn-hero{
-  display:inline-flex;align-items:center;gap:12px;
-  background:var(--ink);color:var(--lime);
-  padding:18px 26px;border:none;cursor:pointer;
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:0.12em;
-  border-radius:2px;transition:opacity .15s;
-}
-.btn-hero:hover{opacity:.85;}
-.btn-hero .arr{color:var(--cream);}
-.btn-ghost{
-  display:inline-flex;align-items:center;gap:8px;
-  background:transparent;color:var(--ink);
-  padding:16.5px 22px;border:1.5px solid var(--ink);cursor:pointer;
-  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:17px;letter-spacing:0.1em;
-  border-radius:2px;transition:background .15s,color .15s;
-}
-.btn-ghost:hover{background:var(--ink);color:var(--cream);}
-.hero-footnote{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--ink-fog);}
-.hero-store-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;margin-bottom:20px;}
-.store-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:16px;text-decoration:none;color:var(--cream);background:var(--ink);border:1px solid var(--ink);transition:transform .15s,background .15s,color .15s,box-shadow .15s;position:relative;box-shadow:0 8px 20px rgba(10,14,10,0.10);}
-.store-icon-btn:hover{transform:translateY(-2px);background:var(--ink-soft);color:var(--cream);box-shadow:0 12px 30px rgba(10,14,10,0.14);}
-.store-icon-btn svg{width:28px;height:28px;fill:currentColor;}
-.store-icon-btn.apple{background:#000;color:#fff;border-color:#000;box-shadow:0 8px 22px rgba(0,0,0,0.22);}
-.store-icon-btn.android{background:#fff;color:var(--ink);border-color:#dadce0;box-shadow:0 6px 18px rgba(60,64,67,0.08);}
-.store-icon-btn.telegram{background:#229ED9;color:#fff;border-color:#229ED9;box-shadow:0 8px 22px rgba(34,158,217,0.28);}
-.store-icon-btn.telegram:hover{background:#1c8adb;color:#fff;}
-.store-icon-btn.telegram svg{width:30px;height:30px;transform:translateX(-1px);}
-.store-icon-btn.apk{background:var(--tangerine);color:var(--ink);border-color:var(--tangerine);}
-.store-icon-btn.apk:hover{background:var(--tangerine);color:var(--ink);opacity:.85;}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
-.hero-stats{display:flex;gap:36px;padding-top:20px;border-top:1px solid var(--ink-fog2);}
-.stat-v{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:38px;line-height:.9;letter-spacing:-0.02em;}
-.stat-l{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;color:var(--ink-soft);margin-top:4px;}
-
-.hero-right{background:var(--lime);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:560px;}
-.hero-ghost{
-  position:absolute;top:20px;left:-50px;
-  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:500px;line-height:.78;
-  color:var(--ink);opacity:.07;letter-spacing:-0.04em;pointer-events:none;user-select:none;
-}
-.hero-corner{
-  position:absolute;top:44px;right:44px;
-  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;color:var(--ink);text-align:right;line-height:1.4;
-}
-.hero-corner strong{font-weight:600;} .hero-corner span{opacity:.65;}
-
-/* Phone mockup */
-.hero-phone{
-  position:relative;z-index:5;
-  transform:rotate(-3deg) translateY(-10px);
-  filter:drop-shadow(0 30px 60px rgba(10,14,10,.25)) drop-shadow(0 6px 12px rgba(10,14,10,.15));
-}
-.phone-shell{width:244px;background:#1a1e1a;border-radius:36px;padding:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);}
-.phone-screen{background:var(--cream);border-radius:26px;overflow:hidden;height:472px;display:flex;flex-direction:column;}
-.phone-status{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:10px 16px 6px;
-  font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-soft);
-}
-.d-greet{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 16px 10px;}
-.d-greet-date{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.18em;color:var(--ink-fog);margin-bottom:2px;}
-.d-greet-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;line-height:1;}
-.d-avatar{
-  width:28px;height:28px;background:var(--ink);border-radius:2px;
-  display:flex;align-items:center;justify-content:center;
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:10px;color:var(--lime);
-}
-.d-card{margin:0 10px;background:var(--lime);border-radius:2px;padding:12px;}
-.d-card-lbl{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.18em;margin-bottom:4px;}
-.d-score{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:52px;line-height:.85;letter-spacing:-0.02em;text-align:center;padding:6px 0;}
-.d-delta{display:flex;justify-content:space-between;align-items:center;margin-top:4px;}
-.d-delta-lbl{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.1em;}
-.d-badge{background:var(--ink);color:var(--lime);padding:2px 6px;border-radius:1px;font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.06em;}
-.d-bars{padding:10px 16px 0;display:flex;flex-direction:column;gap:7px;}
-.d-bar-row{display:flex;align-items:center;gap:8px;}
-.d-bar-lbl{width:60px;font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.1em;color:var(--ink-soft);flex-shrink:0;}
-.d-bar-track{flex:1;height:2px;background:var(--ink-fog3);position:relative;}
-.d-bar-fill{position:absolute;top:0;left:0;height:100%;}
-.d-bar-num{width:18px;text-align:right;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;}
-.d-cta{margin:10px 10px 8px;background:var(--ink);border-radius:2px;padding:10px;display:flex;align-items:center;gap:8px;}
-.d-cta-ico{width:20px;height:20px;background:var(--lime);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
-.d-cta-txt{flex:1;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--cream);}
-.d-cta-arr{font-size:12px;color:var(--lime);}
-.d-nav{display:flex;padding:6px 0 14px;border-top:1px solid var(--ink-fog2);margin-top:auto;}
-.d-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
-.d-nav-dot{width:14px;height:2px;background:var(--lime);}
-.d-nav-lbl{font-family:'JetBrains Mono',monospace;font-size:6px;letter-spacing:.12em;}
-
-/* ── TICKER ── */
-.ticker{height:56px;background:var(--ink);display:flex;align-items:center;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(255,255,255,.06);}
-.ticker-track{
-  display:flex;gap:36px;
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;letter-spacing:.18em;
-  animation:tick 40s linear infinite;flex-shrink:0;will-change:transform;
-}
-.ticker-track span{flex-shrink:0;color:var(--lime);}
-.ticker-track .sep{color:var(--tangerine);}
-@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-
-/* ── SECTIONS ── */
-section{border-top:1px solid var(--ink-fog2);}
-.wrap{max-width:1440px;margin:0 auto;padding:80px 56px;}
-.eyebrow{
-  display:flex;align-items:center;gap:10px;
-  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;color:var(--ink-fog);
-  margin-bottom:12px;
-}
-.eyebrow::before{content:'';display:inline-block;width:16px;height:1px;background:var(--ink);opacity:.3;}
-.sec-title{
-  font-family:'Barlow Condensed',sans-serif;font-weight:900;
-  font-size:clamp(48px,5vw,72px);line-height:.88;letter-spacing:-0.02em;
-}
-
-/* ── HOW IT WORKS ── */
-.how-grid{display:grid;grid-template-columns:1fr;border:1px solid var(--ink-fog2);}
-.how-left{padding:52px;}
-.how-step{display:flex;align-items:flex-start;gap:18px;padding:20px 0;border-top:1px solid var(--ink-fog2);}
-.how-n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:32px;color:var(--lime);line-height:1;flex-shrink:0;width:36px;}
-.how-title{font-size:16px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.tag{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;background:var(--cream2);color:var(--ink-soft);padding:2px 7px;border-radius:1px;}
-.tag.lime{background:var(--lime);color:var(--ink);}
-.how-desc{font-size:13px;color:var(--ink-soft);line-height:1.6;}
-.skel-panel{background:var(--cream2);border:1px solid var(--ink-fog2);border-radius:2px;height:260px;position:relative;overflow:hidden;}
-.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink-fog2);}
-.tech-card{padding:18px 20px;border-right:1px solid var(--ink-fog2);}
-.tech-card:last-child{border-right:none;}
-.tech-badge{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.12em;padding:2px 8px;display:inline-block;margin-bottom:8px;}
-.tech-badge.lm{background:var(--lime);color:var(--ink-soft);}
-.tech-badge.ik{background:var(--ink);color:var(--lime);}
-.tech-badge.pl{background:var(--cream2);color:var(--ink-soft);}
-.tech-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;letter-spacing:.02em;margin-bottom:4px;}
-.tech-desc{font-size:11px;color:var(--ink-soft);line-height:1.55;}
-
-/* ── PRICING ── */
-.pricing-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;}
-.toggle{display:flex;padding:4px;background:var(--cream2);border:1px solid var(--ink-fog2);}
-.tgl-btn{
-  padding:8px 20px;cursor:pointer;background:transparent;color:var(--ink-soft);
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.1em;
-  border:none;border-radius:1px;display:flex;align-items:center;gap:8px;transition:background .15s,color .15s;
-}
-.tgl-btn.on{background:var(--ink);color:var(--cream);}
-.save-badge{background:var(--lime);color:var(--ink);padding:1px 6px;font-size:10px;letter-spacing:.06em;}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink-fog2);}
-.plan{padding:32px;border-right:1px solid var(--ink-fog2);display:flex;flex-direction:column;position:relative;}
-.plan:last-child{border-right:none;}
-.plan.ft{background:var(--lime);}
-.plan-pop{
-  position:absolute;top:0;left:50%;transform:translateX(-50%);
-  background:var(--ink);color:var(--lime);padding:4px 16px;
-  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;font-weight:600;
-}
-.plan-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:30px;letter-spacing:.04em;margin-bottom:4px;}
-.plan-sub{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:18px;}
-.plan-price{display:flex;align-items:flex-end;gap:4px;margin-bottom:22px;}
-.plan-pv{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:54px;line-height:.85;letter-spacing:-0.02em;}
-.plan-pp{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);padding-bottom:8px;}
-.plan-feats{flex:1;display:flex;flex-direction:column;}
-.plan-feat{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ink-fog2);font-size:13px;font-weight:500;}
-.plan.ft .plan-feat{border-top-color:rgba(10,14,10,.12);}
-.plan-feat.dim{color:var(--ink-fog);font-weight:300;}
-.fchk{width:14px;height:14px;background:var(--ink);border-radius:1px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:9px;font-weight:700;}
-.plan.ft .fchk{color:var(--lime);}
-.plan:not(.ft) .fchk{color:var(--cream);}
-.fchk.empty{background:transparent;}
-.plan-cta{margin-top:24px;width:100%;padding:14px;border-radius:2px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:.1em;cursor:pointer;transition:opacity .15s;}
-.plan-cta:hover{opacity:.85;}
-.plan-cta.ik{background:var(--ink);color:var(--cream);border:none;}
-.plan-cta.gh{background:transparent;color:var(--ink);border:1.5px solid var(--ink-fog2);}
-.pricing-ft{text-align:center;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--ink-fog);}
-
-/* ── ABOUT ── */
-.about-split{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ink-fog2);margin:0 -56px;}
-.about-l{padding:52px 56px;border-right:1px solid var(--ink-fog2);}
-.about-r{background:var(--lime);padding:52px 56px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;}
-.about-ghost{
-  position:absolute;right:-30px;bottom:-40px;
-  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:320px;line-height:.78;
-  color:var(--ink);opacity:.06;letter-spacing:-0.04em;pointer-events:none;user-select:none;
-}
-.about-big{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:110px;line-height:.8;letter-spacing:-0.03em;}
-.about-grids{display:grid;grid-template-columns:1fr 1fr;margin-top:52px;}
-.stats-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink-fog2);border-right:none;}
-.sc{padding:28px;border-bottom:1px solid var(--ink-fog2);border-right:1px solid var(--ink-fog2);}
-.sc:nth-child(3),.sc:nth-child(4){border-bottom:none;}
-.sc-v{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:40px;line-height:.9;letter-spacing:-0.02em;margin-bottom:6px;}
-.sc-l{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--ink-fog);}
-.vals-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink-fog2);}
-.vc{padding:24px;border-bottom:1px solid var(--ink-fog2);border-right:1px solid var(--ink-fog2);}
-.vc:nth-child(3),.vc:nth-child(4){border-bottom:none;}
-.vc:nth-child(2),.vc:nth-child(4){border-right:none;}
-.vc-bar{width:20px;height:3px;background:var(--lime);margin-bottom:10px;}
-.vc-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;letter-spacing:.01em;margin-bottom:6px;}
-.vc-desc{font-size:13px;color:var(--ink-soft);line-height:1.55;}
-
-/* ── CONTACT ── */
-.contact-grid{display:grid;grid-template-columns:420px 1fr;border:1px solid var(--ink-fog2);}
-.contact-l{padding:52px 48px;border-right:1px solid var(--ink-fog2);display:flex;flex-direction:column;gap:28px;}
-.cmethod{display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid var(--ink-fog2);}
-.cico{
-  width:36px;height:36px;background:var(--cream2);border:1px solid var(--ink-fog2);
-  border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;
-}
-.cml{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--ink-fog);margin-bottom:2px;}
-.cmv{font-size:14px;font-weight:500;}
-.c-resp{background:var(--lime);padding:14px 18px;border-radius:2px;display:flex;align-items:center;gap:12px;}
-.c-resp-ico{font-size:22px;}
-.c-resp-title{font-size:14px;font-weight:600;}
-.c-resp-sub{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;color:var(--ink-soft);margin-top:2px;}
-.contact-r{padding:52px 56px;}
-/* ── COMMUNITY (Telegram) ── */
-.community{display:grid;grid-template-columns:1fr 220px;gap:48px;align-items:center;
-  border:1px solid var(--ink-fog2);background:var(--cream2);border-radius:2px;
-  padding:44px 48px;margin-bottom:40px;position:relative;overflow:hidden;}
-.community::before{content:"";position:absolute;top:0;left:0;width:6px;height:100%;background:var(--lime);}
-.community-badge{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;
-  font-size:9px;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:16px;text-transform:uppercase;}
-.community-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);
-  box-shadow:0 0 0 0 rgba(0,200,150,.5);animation:cpulse 2.2s infinite;}
-@keyframes cpulse{0%{box-shadow:0 0 0 0 rgba(0,200,150,.45);}70%{box-shadow:0 0 0 8px rgba(0,200,150,0);}100%{box-shadow:0 0 0 0 rgba(0,200,150,0);}}
-.community-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(28px,3.2vw,40px);
-  line-height:1.05;letter-spacing:.01em;margin-bottom:14px;}
-.community-copy{font-size:15px;line-height:1.65;color:var(--ink-soft);max-width:520px;margin-bottom:26px;}
-.community-copy strong{color:var(--ink);}
-.tg-btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:.06em;
-  padding:15px 26px;border-radius:2px;text-decoration:none;transition:transform .15s,background .15s;text-transform:uppercase;}
-.tg-btn:hover{background:#1c8adb;transform:translateX(3px);}
-.tg-btn svg{width:20px;height:20px;flex-shrink:0;}
-.community-qr{background:var(--cream);border:1px solid var(--ink-fog2);border-radius:2px;
-  padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;}
-.community-qr img{width:180px;height:180px;display:block;image-rendering:crisp-edges;}
-.community-qr span{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--ink-fog);text-transform:uppercase;}
-.form-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;letter-spacing:.02em;margin-bottom:28px;}
-.form-grid{display:flex;flex-direction:column;gap:16px;}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-.ff label,.ff .ff-label{display:block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:6px;}
-.ff input,.ff textarea,.ff select{
-  width:100%;height:44px;background:var(--cream2);border:1px solid var(--ink-fog2);
-  border-radius:2px;padding:0 14px;font-family:'Inter Tight',sans-serif;font-size:14px;
-  color:var(--ink);outline:none;appearance:none;transition:border-color .15s;
-}
-.ff input:focus,.ff textarea:focus{border-color:var(--ink);}
-.ff textarea{height:110px;padding:14px;resize:vertical;}
-.role-chips{display:flex;gap:8px;flex-wrap:wrap;}
-.rchip{
-  padding:8px 14px;border:1px solid var(--ink-fog2);border-radius:2px;
-  background:none;color:var(--ink);
-  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;line-height:inherit;letter-spacing:.06em;
-  cursor:pointer;transition:background .15s,border-color .15s;
-}
-.rchip.on{background:var(--lime);border-color:var(--ink);}
-.rchip:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
-
-/* ── FOOTER ── */
-footer{
-  background:var(--ink);color:var(--cream);
-  padding:40px 56px;display:flex;justify-content:space-between;align-items:center;
-  border-top:1px solid rgba(255,255,255,.06);
-}
-.footer-logo{display:flex;align-items:center;gap:10px;}
-.footer-mark{
-  width:28px;height:28px;
-  display:flex;align-items:center;justify-content:center;
-}
-.footer-mark span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;color:var(--ink);transform:translate(-1px,-1px);}
-.footer-wm{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;letter-spacing:.12em;}
-.footer-copy{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(250,250,247,.4);}
-.footer-links{display:flex;gap:28px;}
-.footer-links a{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(250,250,247,.5);text-decoration:none;transition:color .15s;}
-.footer-links a:hover{color:var(--lime);}
-
-/* ── STICKY HEADER (banner + nav) ──
-   ONE sticky wrapper instead of two sticky bars with a hard-coded offset: the
-   banner's height changes with width and wrapping (≈46px desktop, ≈68px on
-   small phones), so a fixed `nav{top:38px}` slid the nav under it. */
-.site-head{position:sticky;top:0;z-index:101;}
-.site-head nav{position:relative;top:0;}   /* relative: anchors .mobile-nav */
-
-/* ── CAMPAIGN BANNER ── */
-.campaign-bar{
-  background:var(--ink);color:var(--cream);
-  padding:10px 56px;display:flex;align-items:center;justify-content:space-between;gap:24px;
-  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;
-}
-.cb-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-right:8px;animation:pulse 1.5s ease-in-out infinite;}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.3);}}
-.cb-left{display:flex;align-items:center;min-width:0;}
-.cb-text-mobile{display:none;}
-.cb-mid{display:flex;align-items:center;gap:24px;color:var(--lime);}
-.cb-mid b{color:var(--cream);font-weight:600;}
-.cb-cta{background:var(--lime);color:var(--ink);padding:6px 14px;border-radius:2px;text-decoration:none;font-weight:700;font-size:11px;letter-spacing:.12em;transition:opacity .15s;}
-.cb-cta:hover{opacity:.85;}
-
-/* ── FUNDING STATUS HERO ── */
-.funding{padding:80px 56px;background:var(--cream2);border-top:1px solid var(--ink-fog2);border-bottom:1px solid var(--ink-fog2);}
-.funding-grid{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center;}
-.f-eyebrow{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--ink-fog);margin-bottom:14px;}
-.f-eyebrow::before{content:'';width:16px;height:1px;background:var(--ink);opacity:.3;}
-.f-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(48px,5vw,76px);line-height:.88;letter-spacing:-0.02em;margin-bottom:24px;}
-.f-title em{font-style:normal;background:var(--lime);padding:0 12px;display:inline-block;}
-.f-sub{font-size:17px;line-height:1.55;color:var(--ink-soft);max-width:480px;margin-bottom:32px;}
-.f-bar-wrap{margin-bottom:24px;}
-.f-bar-stats{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--ink-soft);}
-.f-bar-stats .raised{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:36px;color:var(--ink);letter-spacing:-0.01em;line-height:1;}
-.f-bar-track{height:14px;background:var(--cream);border:1px solid var(--ink);position:relative;overflow:hidden;}
-.f-bar-fill{height:100%;background:var(--lime);width:67%;position:relative;transition:width .8s cubic-bezier(.2,.8,.3,1);}
-.f-bar-fill::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 6px,rgba(10,14,10,.08) 6px,rgba(10,14,10,.08) 8px);}
-.f-bar-marker{position:absolute;top:-4px;height:22px;width:2px;background:var(--ink);}
-.f-stats-row{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);}
-.f-stat{padding:18px 20px;border-right:1px solid var(--ink);}
-.f-stat:last-child{border-right:none;}
-.f-stat-v{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:38px;line-height:.9;letter-spacing:-0.02em;margin-bottom:4px;}
-.f-stat-l{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--ink-soft);}
-
-.funding-right{background:var(--ink);color:var(--cream);padding:36px;border-radius:2px;position:relative;overflow:hidden;}
-.fr-corner{position:absolute;top:14px;right:14px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;color:var(--lime);opacity:.7;}
-.fr-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--lime);margin-bottom:8px;}
-.fr-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;letter-spacing:-0.01em;margin-bottom:18px;line-height:1.05;}
-.fr-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
-.fr-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5;color:rgba(250,250,247,.85);}
-.fr-item::before{content:'✓';color:var(--lime);font-weight:700;flex-shrink:0;}
-.fr-cta{display:block;width:100%;background:var(--lime);color:var(--ink);padding:14px;text-align:center;border:none;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.12em;border-radius:2px;text-decoration:none;transition:opacity .15s;}
-.fr-cta:hover{opacity:.85;}
-.fr-note{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:rgba(250,250,247,.4);text-align:center;margin-top:10px;}
-
-/* ── PLEDGE TIERS ── */
-.pledges-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink-fog2);}
-.pledge{padding:28px 28px 24px;border-right:1px solid var(--ink-fog2);border-bottom:1px solid var(--ink-fog2);display:flex;flex-direction:column;position:relative;background:var(--cream);transition:background .15s;}
-.pledge:nth-child(3n){border-right:none;}
-.pledge:nth-last-child(-n+2){border-bottom:none;}
-.pledge.sold-out{opacity:.6;}
-.pledge.featured{background:var(--lime);}
-.pledge.founders{background:var(--ink);color:var(--cream);}
-.pledge.founders .pl-name,.pledge.founders .pl-amount{color:var(--cream);}
-.pledge.founders .pl-feat{border-top-color:rgba(250,250,247,.15);}
-.pledge.founders .pl-sub,.pledge.founders .pl-was{color:rgba(250,250,247,.6);}
-.pl-ribbon{position:absolute;top:0;right:0;background:var(--coral);color:var(--cream);padding:5px 12px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;font-weight:600;}
-.pl-ribbon.sold{background:var(--ink-fog);color:var(--cream);}
-.pl-ribbon.best{background:var(--ink);color:var(--lime);}
-.pl-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;letter-spacing:.04em;color:var(--ink);margin-bottom:4px;}
-.pl-sub{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--ink-soft);margin-bottom:18px;}
-.pl-price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;}
-.pl-amount{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:52px;line-height:.9;letter-spacing:-0.02em;color:var(--ink);}
-.pl-was{font-family:'Inter Tight',sans-serif;font-size:14px;color:var(--ink-soft);text-decoration:line-through;}
-.pl-save{display:inline-block;background:var(--coral);color:var(--cream);padding:2px 8px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;font-weight:600;margin-bottom:14px;align-self:flex-start;}
-.pledge.founders .pl-save{background:var(--lime);color:var(--ink);}
-.pledge.featured .pl-save{background:var(--ink);color:var(--lime);}
-.pl-feats{flex:1;display:flex;flex-direction:column;margin-bottom:18px;}
-.pl-feat{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px solid var(--ink-fog2);font-size:13px;font-weight:500;line-height:1.4;}
-.pledge.featured .pl-feat{border-top-color:rgba(10,14,10,.15);}
-.pl-feat::before{content:'';width:14px;height:14px;flex-shrink:0;background:var(--ink);margin-top:2px;display:inline-flex;align-items:center;justify-content:center;color:var(--cream);font-size:9px;font-weight:700;border-radius:1px;}
-.pledge.featured .pl-feat::before{color:var(--lime);}
-.pl-claim{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--ink-soft);}
-.pledge.founders .pl-claim{color:rgba(250,250,247,.6);}
-.pl-claim-bar{flex:1;height:3px;background:rgba(10,14,10,.15);margin:0 10px;position:relative;}
-.pledge.founders .pl-claim-bar{background:rgba(250,250,247,.15);}
-.pl-claim-fill{position:absolute;left:0;top:0;height:100%;background:var(--coral);}
-.pl-cta{width:100%;background:var(--ink);color:var(--lime);padding:13px;border:none;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;border-radius:2px;transition:opacity .15s;display:flex;justify-content:space-between;align-items:center;}
-.pl-cta:hover{opacity:.85;}
-.pl-cta:disabled{cursor:not-allowed;background:var(--ink-fog);color:var(--cream);}
-.pledge.featured .pl-cta{background:var(--ink);}
-.pledge.founders .pl-cta{background:var(--lime);color:var(--ink);}
-
-/* ── ROADMAP ── */
-.roadmap{display:flex;gap:0;border:1px solid var(--ink-fog2);}
-.road-step{flex:1;padding:24px 24px 28px;border-right:1px solid var(--ink-fog2);position:relative;}
-.road-step:last-child{border-right:none;}
-.road-step.done{background:var(--cream2);}
-.road-step.now{background:var(--lime);}
-.road-status{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;font-weight:600;}
-.road-dot{width:10px;height:10px;border-radius:50%;background:var(--ink-fog2);border:1.5px solid var(--ink);}
-.road-step.done .road-dot{background:var(--ink);}
-.road-step.now .road-dot{background:var(--coral);animation:pulse 1.5s ease-in-out infinite;}
-.road-date{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:6px;}
-.road-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;line-height:1.05;letter-spacing:-0.005em;margin-bottom:10px;}
-.road-list{font-size:12px;line-height:1.6;color:var(--ink-soft);display:flex;flex-direction:column;gap:4px;}
-.road-list span{display:flex;align-items:flex-start;gap:6px;}
-.road-list span::before{content:'·';color:var(--ink);font-weight:700;}
-
-/* ── STRETCH GOALS ── */
-.stretch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--ink-fog2);margin-top:32px;}
-.stretch{padding:24px;border-right:1px solid var(--ink-fog2);position:relative;}
-.stretch:last-child{border-right:none;}
-.stretch.unlocked{background:var(--lime);}
-.stretch.unlocked::before{content:'UNLOCKED ✓';position:absolute;top:8px;right:8px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.14em;font-weight:600;color:var(--ink);}
-.stretch-amt{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:30px;letter-spacing:-0.01em;line-height:1;margin-bottom:4px;}
-.stretch-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:14px;}
-.stretch-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:.01em;margin-bottom:6px;}
-.stretch-desc{font-size:12px;line-height:1.55;color:var(--ink-soft);}
-
-/* ── TEAM ── */
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink-fog2);}
-.tm{padding:32px;border-right:1px solid var(--ink-fog2);display:flex;flex-direction:column;align-items:flex-start;}
-.tm:last-child{border-right:none;}
-.tm-photo{width:88px;height:88px;background:var(--lime);border:2px solid var(--ink);margin-bottom:18px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;color:var(--ink);position:relative;}
-.tm-photo::after{content:'';position:absolute;inset:-4px -4px 4px 4px;border:1px solid var(--ink);z-index:-1;}
-.tm-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;letter-spacing:.01em;margin-bottom:2px;}
-.tm-role{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:14px;}
-.tm-bio{font-size:13px;line-height:1.55;color:var(--ink-soft);}
-
-/* ── BACKERS FEED ── */
-.backers-row{display:flex;gap:0;border:1px solid var(--ink-fog2);overflow:hidden;}
-.bk{flex:1;padding:18px 20px;border-right:1px solid var(--ink-fog2);min-width:0;}
-.bk:last-child{border-right:none;}
-.bk-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.01em;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.bk-meta{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--ink-soft);}
-.bk-tier{display:inline-block;background:var(--lime);color:var(--ink);padding:1px 6px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;font-weight:600;margin-top:6px;}
-
-/* ── FAQ ── */
-.faq-grid{border:1px solid var(--ink-fog2);}
-.faq-item{border-bottom:1px solid var(--ink-fog2);}
-.faq-item:last-child{border-bottom:none;}
-.faq-q{width:100%;padding:20px 28px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;line-height:inherit;letter-spacing:.01em;transition:background .15s;}
-.faq-q:hover{background:var(--cream2);}
-.faq-q:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;}
-.faq-q::after{content:'+';flex-shrink:0;font-size:24px;font-weight:300;color:var(--ink-fog);transition:transform .2s;line-height:1;}
-.faq-item.open .faq-q::after{transform:rotate(45deg);}
-/* 0fr→1fr opens to the answer's real height, so no answer is ever clipped (a
-   fixed max-height cap was). Closed answers are also hidden from Tab/readers. */
-.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease,padding .3s ease;padding:0 28px;}
-.faq-item.open .faq-a{grid-template-rows:1fr;padding:0 28px 24px;}
-.faq-a-inner{min-height:0;overflow:hidden;visibility:hidden;transition:visibility .3s;font-size:14px;line-height:1.65;color:var(--ink-soft);}
-.faq-item.open .faq-a-inner{visibility:visible;}
-
-/* ── TRUST BAR ── */
-.trust-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--ink-fog2);margin-top:32px;background:var(--cream2);}
-.trust{padding:20px 24px;border-right:1px solid var(--ink-fog2);display:flex;align-items:center;gap:12px;}
-.trust:last-child{border-right:none;}
-.trust-ico{width:36px;height:36px;background:var(--lime);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border-radius:2px;}
-.trust-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;line-height:1.1;margin-bottom:2px;}
-.trust-sub{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;color:var(--ink-soft);}
-
-/* ── PAYMENT MODAL ── */
-.modal-bg{position:fixed;inset:0;background:rgba(10,14,10,.6);z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px);}
-.modal-bg.open{display:flex;}
-.modal{background:var(--cream);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;border-radius:2px;position:relative;}
-.modal-head{padding:24px 28px 18px;border-bottom:1px solid var(--ink-fog2);display:flex;align-items:center;justify-content:space-between;}
-.modal-eyebrow{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;color:var(--ink-fog);margin-bottom:4px;}
-.modal-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:24px;letter-spacing:.01em;}
-.modal-close{width:32px;height:32px;border:1px solid var(--ink-fog2);background:transparent;cursor:pointer;border-radius:2px;font-size:18px;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .15s;}
-.modal-close:hover{background:var(--cream2);}
-.modal-body{padding:24px 28px;}
-.modal-summary{background:var(--lime);padding:16px 18px;border-radius:2px;margin-bottom:20px;}
-.modal-summary-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;letter-spacing:.02em;}
-.modal-summary-price{display:flex;align-items:baseline;gap:8px;margin-top:6px;}
-.modal-summary-amt{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:38px;line-height:.9;letter-spacing:-0.02em;}
-.modal-summary-was{font-size:13px;color:var(--ink-soft);text-decoration:line-through;}
-.modal-card-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
-.ff-mini label{display:block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:6px;}
-.ff-mini input{width:100%;height:42px;background:var(--cream2);border:1px solid var(--ink-fog2);border-radius:2px;padding:0 12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink);outline:none;}
-.ff-mini input:focus{border-color:var(--ink);}
-.card-icons{display:flex;gap:6px;margin-top:8px;}
-.card-icons span{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink-fog);letter-spacing:.1em;padding:2px 6px;background:var(--cream2);border:1px solid var(--ink-fog2);}
-.modal-footer{padding:18px 28px;border-top:1px solid var(--ink-fog2);background:var(--cream2);display:flex;align-items:center;justify-content:space-between;gap:14px;}
-.modal-secure{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--ink-soft);display:flex;align-items:center;gap:6px;}
-.modal-pay{background:var(--ink);color:var(--lime);padding:13px 24px;border:none;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;border-radius:2px;display:flex;align-items:center;gap:10px;transition:opacity .15s;}
-.modal-pay:hover{opacity:.85;}
-.modal-success{padding:40px 32px;text-align:center;display:none;}
-.modal-success.show{display:block;}
-.modal-success-ico{width:64px;height:64px;background:var(--mint);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:32px;color:var(--cream);}
-.modal-success-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:30px;letter-spacing:.01em;margin-bottom:8px;}
-.modal-success-msg{font-size:14px;line-height:1.55;color:var(--ink-soft);margin-bottom:20px;}
-
-/* ── APP SCREENS GALLERY ── */
-.app-gallery{background:var(--ink);color:var(--cream);padding:80px 56px;border-top:1px solid var(--ink-fog2);}
-.app-gallery-wrap{max-width:1440px;margin:0 auto;}
-.app-gallery .eyebrow{color:rgba(250,250,247,.5);}
-.app-gallery .eyebrow::before{background:var(--lime);opacity:1;}
-.app-gallery h2{color:var(--cream);}
-.app-gallery .sec-title em{font-style:normal;background:var(--lime);color:var(--ink);padding:0 12px;display:inline-block;}
-.app-gallery .lead{font-size:16px;line-height:1.55;color:rgba(250,250,247,.6);max-width:540px;margin:18px 0 48px;}
-
-.screens-row{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;align-items:end;}
-.screen-card{display:flex;flex-direction:column;align-items:center;text-align:center;}
-.screen-frame{
-  width:100%;aspect-ratio:250/509;
-  background:transparent;position:relative;
-  transition:transform .3s ease;
-  margin-bottom:16px;
-
-  border-radius: 10px; /*rounded corners*/
-  overflow: hidden;
-}
-.screen-card:hover .screen-frame{transform:translateY(-6px);}
-.screen-frame img{width:100%;height:100%;object-fit:contain;object-position:top left;display:block;filter:drop-shadow(0 12px 32px rgba(0,0,0,.4)) drop-shadow(0 4px 8px rgba(0,0,0,.3));}
-.screen-num{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.16em;color:var(--lime);margin-bottom:4px;}
-.screen-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:.04em;color:var(--cream);margin-bottom:2px;line-height:1.1;}
-.screen-desc{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:rgba(250,250,247,.45);}
-
-.app-gallery-foot{margin-top:48px;padding-top:28px;border-top:1px solid rgba(250,250,247,.1);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;}
-.agf-l{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:rgba(250,250,247,.5);}
-.agf-l b{color:var(--lime);font-weight:600;}
-.agf-cta{background:var(--lime);color:var(--ink);padding:12px 22px;border:none;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.12em;border-radius:2px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:opacity .15s;}
-.agf-cta:hover{opacity:.85;}
-
-/* ── RESPONSIVE ── */
-@media(max-width:1100px){
-  nav{padding:0 32px;}
-  .campaign-bar{padding:10px 32px;}
-  .hero-left{padding:52px 32px;}
-  .wrap{padding:64px 32px;}
-  .funding{padding:64px 32px;}
-  footer{padding:32px;}
-  .tech-grid{grid-template-columns:1fr 1fr;}
-  .tech-card:nth-child(2){border-right:none;}
-  .tech-card:nth-child(3){border-top:1px solid var(--ink-fog2);}
-  .tech-card:nth-child(4){border-right:none;border-top:1px solid var(--ink-fog2);}
-  .funding-grid{grid-template-columns:1fr;gap:36px;}
-  .stretch-grid{grid-template-columns:1fr 1fr;}
-  .stretch:nth-child(2){border-right:none;}
-  .stretch:nth-child(3),.stretch:nth-child(4){border-top:1px solid var(--ink-fog2);}
-  .stretch:nth-child(4){border-right:none;}
-  .trust-bar{grid-template-columns:1fr 1fr;}
-  .trust:nth-child(2){border-right:none;}
-  .trust:nth-child(3),.trust:nth-child(4){border-top:1px solid var(--ink-fog2);}
-  .trust:nth-child(4){border-right:none;}
-  .roadmap{flex-direction:column;}
-  .road-step{border-right:none;border-bottom:1px solid var(--ink-fog2);}
-  .road-step:last-child{border-bottom:none;}
-  .pledges-grid{grid-template-columns:1fr 1fr;}
-  .pledge:nth-child(3n){border-right:1px solid var(--ink-fog2);}
-  .pledge:nth-child(2n){border-right:none;}
-  .pledge:nth-last-child(-n+2){border-bottom:1px solid var(--ink-fog2);}
-  .pledge:nth-last-child(-n+1){border-bottom:none;}
-}
-@media(max-width:1100px){
-  .app-gallery{padding:64px 32px;}
-  .screens-row{grid-template-columns:repeat(3,1fr);gap:28px;}
-}
-@media(max-width:860px){
-  nav{padding:0 20px;}
-  .campaign-bar{padding:8px 20px;font-size:9px;flex-wrap:wrap;gap:8px;}
-  .app-gallery{padding:52px 20px;}
-  .screens-row{grid-template-columns:repeat(2,1fr);gap:20px;}
-  .cb-mid{display:none;}
-  .cb-text-desktop{display:none;}
-  .cb-text-mobile{display:inline;line-height:1.45;color:var(--lime);}
-  .cb-text-mobile b{color:var(--cream);font-weight:600;}
-  .cb-left{flex:1;align-items:center;}
-  .cb-cta{flex-shrink:0;}
-  .nav-links{display:none;}
-  .mobile-menu-btn{display:inline-flex;}
-  nav.open .mobile-menu-btn span{background:transparent;}
-  nav.open .mobile-menu-btn span::before{top:0;transform:rotate(45deg);}
-  nav.open .mobile-menu-btn span::after{top:0;transform:rotate(-45deg);}
-  .mobile-nav{position:absolute;top:72px;left:0;right:0;background:var(--cream);border-bottom:1px solid var(--ink-fog2);padding:8px 20px 18px;box-shadow:0 16px 28px rgba(10,14,10,.08);}
-  nav.open .mobile-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .mobile-nav a{display:flex;align-items:center;min-height:44px;padding:10px 12px;background:var(--cream2);color:var(--ink);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;border-radius:2px;}
-  .hero{grid-template-columns:1fr;}
-  .hero-right{display:none;}
-  .hero-left{padding:48px 20px;}
-  h1{font-size:72px;}
-  .wrap{padding:52px 20px;}
-  .funding{padding:52px 20px;}
-  .funding-right{padding:24px;}
-  .pledges-grid{grid-template-columns:1fr;}
-  .pledge{border-right:none;border-bottom:1px solid var(--ink-fog2);}
-  .pledge:last-child{border-bottom:none;}
-  .team-grid{grid-template-columns:1fr;}
-  .tm{border-right:none;border-bottom:1px solid var(--ink-fog2);}
-  .tm:last-child{border-bottom:none;}
-  .backers-row{flex-direction:column;}
-  .bk{border-right:none;border-bottom:1px solid var(--ink-fog2);}
-  .bk:last-child{border-bottom:none;}
-  .about-split{grid-template-columns:1fr;margin:0 -20px;}
-  .about-l{border-right:none;border-bottom:1px solid var(--ink-fog2);}
-  .about-grids{grid-template-columns:1fr;}
-  .stats-grid{border-right:1px solid var(--ink-fog2);}
-  .plans{grid-template-columns:1fr;}
-  .plan{border-right:none;border-bottom:1px solid var(--ink-fog2);}
-  .plan:last-child{border-bottom:none;}
-  .contact-grid{grid-template-columns:1fr;}
-  .contact-l{border-right:none;border-bottom:1px solid var(--ink-fog2);}
-  .community{grid-template-columns:1fr;gap:32px;padding:36px 28px;justify-items:center;text-align:center;}
-  .community::before{width:100%;height:6px;}
-  .community-badge{justify-content:center;}
-  .community-copy{margin-left:auto;margin-right:auto;}
-  footer{flex-direction:column;gap:20px;text-align:center;}
-}
-  .screen-frame.screen-ph{background:linear-gradient(135deg,#23272a,#15181a);border:1px solid rgba(250,250,247,.12);border-radius:8px;}
-  /* ── DUAL-TRACK (For Players / For Coaches) ── */
-  .tracks{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink-fog2);}
-  .track{padding:44px;border-right:1px solid var(--ink-fog2);}
-  .track:last-child{border-right:none;}
-  .track.coach{background:var(--ink);color:var(--cream);}
-  .track-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--ink-fog);margin-bottom:12px;}
-  .track.coach .track-eyebrow{color:var(--lime);}
-  .track h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:38px;line-height:.92;letter-spacing:-0.01em;margin-bottom:14px;}
-  .track-sub{font-size:15px;line-height:1.55;color:var(--ink-soft);margin-bottom:22px;}
-  .track.coach .track-sub{color:rgba(250,250,247,.7);}
-  .track-list{display:flex;flex-direction:column;gap:12px;margin-bottom:26px;}
-  .track-pt{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;}
-  .track-pt::before{content:'';width:13px;height:13px;flex-shrink:0;margin-top:3px;background:var(--lime);border-radius:1px;}
-  /* ── FOR COACHES (detail) ── */
-  .coach-models{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(250,250,247,.14);}
-  .cmodel{padding:26px 24px;border-right:1px solid rgba(250,250,247,.14);}
-  .cmodel:last-child{border-right:none;}
-  .cmodel-n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:30px;color:var(--lime);line-height:1;margin-bottom:12px;}
-  .cmodel-t{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;letter-spacing:.01em;margin-bottom:8px;}
-  .cmodel-d{font-size:13px;line-height:1.55;color:rgba(250,250,247,.6);}
-  .coach-cta-row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:26px;border-top:1px solid rgba(250,250,247,.1);}
-  .coach-cta-txt{font-size:15px;color:rgba(250,250,247,.7);max-width:520px;}
-  @media(max-width:1100px){.coach-models{grid-template-columns:1fr 1fr;}.cmodel:nth-child(2){border-right:none;}.cmodel:nth-child(3),.cmodel:nth-child(4){border-top:1px solid rgba(250,250,247,.14);}}
-  @media(max-width:860px){.tracks{grid-template-columns:1fr;}.track{border-right:none;border-bottom:1px solid var(--ink-fog2);}.track:last-child{border-bottom:none;}.coach-models{grid-template-columns:1fr;}.cmodel{border-right:none;border-bottom:1px solid rgba(250,250,247,.14);}.cmodel:last-child{border-bottom:none;}}
-/* -- PRICING -- */
-.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:36px;border:1.5px solid var(--ink);border-radius:2px;}
-.price-card{padding:26px 22px;border-right:1.5px solid var(--ink-fog2);display:flex;flex-direction:column;min-width:0;}
-.price-card:last-child{border-right:none;}
-.price-card.feat{background:var(--ink);color:var(--cream);}
-.price-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;letter-spacing:.02em;}
-.price-amt{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(30px,2.6vw,40px);line-height:1;margin:10px 0 2px;white-space:nowrap;}
-.price-per{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink-fog);}
-.price-card.feat .price-per{color:rgba(250,250,247,.6);}
-.price-quota{font-size:13px;line-height:1.5;margin-top:14px;padding-top:14px;border-top:1px solid var(--ink-fog2);}
-.price-card.feat .price-quota{border-top-color:rgba(250,250,247,.2);}
-.price-note{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--ink-fog);margin-top:20px;}
-.price-tag{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;background:var(--lime);color:var(--ink);padding:3px 7px;border-radius:2px;margin-bottom:10px;}
-@media(max-width:900px){.pricing-grid{grid-template-columns:1fr 1fr;}.price-card:nth-child(2){border-right:none;}.price-card:nth-child(3),.price-card:nth-child(4){border-top:1.5px solid var(--ink-fog2);}}
-@media(max-width:560px){.pricing-grid{grid-template-columns:1fr;}.price-card{border-right:none;border-top:1.5px solid var(--ink-fog2);}.price-card:first-child{border-top:none;}}
-/* -- GUIDES TEASER -- */
-.gl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:34px;border:1.5px solid var(--ink);border-radius:2px;}
-.gl-item{padding:26px 24px;border-right:1.5px solid var(--ink-fog2);border-bottom:1.5px solid var(--ink-fog2);text-decoration:none;display:block;transition:background .15s;min-width:0;}
-.gl-item:nth-child(2n){border-right:none;}
-.gl-item:nth-last-child(-n+2){border-bottom:none;}
-.gl-item:hover{background:var(--cream2);}
-.gl-k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--ink-fog);margin-bottom:9px;}
-.gl-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;line-height:1.05;color:var(--ink);margin-bottom:7px;}
-.gl-d{font-size:14px;line-height:1.5;color:var(--ink-soft);}
-@media(max-width:760px){.gl-grid{grid-template-columns:1fr;}.gl-item{border-right:none;}.gl-item:nth-last-child(-n+2){border-bottom:1.5px solid var(--ink-fog2);}.gl-item:last-child{border-bottom:none;}}
-</style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEKRISE | AI consulting and automation in Sydney, Australia</title>
+  <meta name="description" content="TEKRISE helps small and medium-sized businesses automate repetitive work, connect existing systems and build custom AI tools. Meet online or in Sydney by arrangement.">
+  <link rel="canonical" href="https://tekrise.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TEKRISE">
+  <meta property="og:title" content="TEKRISE | Practical AI for your business">
+  <meta property="og:description" content="Sydney-based AI consulting, automation, software development and training for your team.">
+  <meta property="og:url" content="https://tekrise.app/">
+  <meta property="og:image" content="https://tekrise.app/consultancy-assets/sydney.webp">
+  <meta property="og:image:alt" content="An illustration of Sydney Harbour with blue light trails across the water.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="consultancy-assets/wordmark.webp" type="image/webp">
+  <link rel="stylesheet" href="consultancy-assets/home.css">
+  <script src="/legacy-home.js" defer></script>
+  <script src="consultancy-assets/home.js" defer></script>
+  <script type="application/ld+json">
     {
+      "@context": "https://schema.org",
       "@type": "Organization",
-      "@id": "https://tennis.tekrise.app/#organization",
       "name": "TEKRISE",
-      "url": "https://tennis.tekrise.app/",
-      "logo": "https://tennis.tekrise.app/images/tekrise-logo.png",
-      "email": "hello@tekrise.app",
-      "sameAs": [
-        "https://apps.apple.com/app/id6776563439",
-        "https://play.google.com/store/apps/details?id=com.tekrise.aitennis",
-        "https://t.me/+8s8jccOt0UswNWY1"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://tennis.tekrise.app/#website",
-      "url": "https://tennis.tekrise.app/",
-      "name": "TEKRISE",
-      "publisher": {
-        "@id": "https://tennis.tekrise.app/#organization"
-      },
-      "inLanguage": "en"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://tennis.tekrise.app/#webpage",
-      "url": "https://tennis.tekrise.app/",
-      "name": "TEKRISE - AI Tennis Swing Analysis App for Players and Coaches",
-      "description": "TEKRISE is an AI tennis swing analysis app for players and coaches. Record or upload a swing, get clear technique feedback, follow drills, and track progress.",
-      "isPartOf": {
-        "@id": "https://tennis.tekrise.app/#website"
-      },
-      "about": {
-        "@id": "https://tennis.tekrise.app/#app"
-      },
-      "inLanguage": "en",
-      "datePublished": "2026-06-04",
-      "dateModified": "2026-09-07"
-    },
-    {
-      "@type": "MobileApplication",
-      "@id": "https://tennis.tekrise.app/#app",
-      "name": "TEKRISE",
-      "alternateName": "TEKRISE - AI Tennis Coach",
-      "applicationCategory": "SportsApplication",
-      "applicationSubCategory": "Tennis training",
-      "operatingSystem": "iOS 15 or later, Android",
-      "url": "https://tennis.tekrise.app/",
-      "downloadUrl": [
-        "https://apps.apple.com/app/id6776563439",
-        "https://play.google.com/store/apps/details?id=com.tekrise.aitennis"
-      ],
-      "installUrl": [
-        "https://apps.apple.com/app/id6776563439",
-        "https://play.google.com/store/apps/details?id=com.tekrise.aitennis"
-      ],
-      "image": "https://tennis.tekrise.app/images/og-card.jpg",
-      "screenshot": [
-        "https://tennis.tekrise.app/app_screens/record.jpg",
-        "https://tennis.tekrise.app/images/og-card.jpg",
-        "https://tennis.tekrise.app/app_screens/dashboard.jpg",
-        "https://tennis.tekrise.app/app_screens/drills.jpg",
-        "https://tennis.tekrise.app/app_screens/progress.jpg",
-        "https://tennis.tekrise.app/app_screens/improvements.jpg"
-      ],
-      "description": "AI tennis swing analysis for players and coaches. Record or upload a swing and TEKRISE tracks 12 body joints on your phone (plus racquet and ball detection on Android), then returns written AI coaching that names what to fix first, a drill plan and progress tracking. Free to start with AI swing analyses included; paid plans raise the limit and remove ads.",
-      "featureList": [
-        "AI tennis swing analysis from a phone video",
-        "On-device pose tracking of 12 body joints",
-        "On-device racquet and ball detection (Android)",
-        "Written AI coaching that names what to fix first",
-        "Personalised drill plan",
-        "Progress tracking across sessions and shot types",
-        "Forehand, backhand, serve, volley and slice",
-        "Coach tools for reviewing student swings",
-        "Available in 13 languages"
-      ],
-      "offers": {
-        "@type": "AggregateOffer",
-        "priceCurrency": "USD",
-        "lowPrice": "0",
-        "highPrice": "69.90",
-        "offerCount": "4",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD",
-            "description": "Free AI swing analyses, ad-supported. No credit card or account required."
-          },
-          {
-            "@type": "Offer",
-            "name": "Plus",
-            "price": "14.90",
-            "priceCurrency": "USD",
-            "description": "10 AI swing analyses per day, no ads. Billed monthly."
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "29.90",
-            "priceCurrency": "USD",
-            "description": "30 AI swing analyses per day, no ads. Billed monthly."
-          },
-          {
-            "@type": "Offer",
-            "name": "Ultra",
-            "price": "69.90",
-            "priceCurrency": "USD",
-            "description": "200 AI swing analyses per day, no ads. Billed monthly."
-          }
-        ]
-      },
-      "publisher": {
-        "@id": "https://tennis.tekrise.app/#organization"
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://tennis.tekrise.app/#faq-schema",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Where does my donation go?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Straight into keeping TEKRISE alive: the server and AI costs behind every analysis, new features and shot types, and the time it takes to keep improving the app. Donations help keep the free tier as generous as we can make it. We're an independent project with no outside investors."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I support TEKRISE?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The easiest way is a one-off donation via Ko-fi — give whatever feels right, even a couple of dollars helps. You can also help by telling a hitting partner about the app, or sending us feedback so we can make it better. Questions? Email hello@tekrise.app ."
-          }
-        }
-      ]
+      "url": "https://tekrise.app/",
+      "logo": "https://tekrise.app/consultancy-assets/wordmark.webp",
+      "description": "AI consulting, automation, integration, training and custom software development.",
+      "founder": {"@type":"Person","name":"Kris Fan","url":"https://tekrise.app/kris"},
+      "location": {"@type":"City","name":"Sydney, Australia"}
     }
-  ]
-}
-</script>
-<script src="/site-config.js" defer></script>
-<!-- Supabase JS client (for the feedback form). Deferred: it is only needed when
-     someone actually submits, so it must not block first paint. -->
-<script src="vendor/supabase-js-2.58.0.min.js" defer></script>
-<script>
-  const KOFI_URL = 'https://ko-fi.com/tekrise';
-  let sbClient = null;
-  function supabaseClient() {
-    if (!sbClient) {
-      // Values come from site-config.js; the literals are an offline fallback.
-      const cfg = window.TEKRISE_SITE || {};
-      sbClient = window.supabase.createClient(
-        cfg.supabaseUrl || 'https://pfmxuujzffdlcujcxoim.supabase.co',
-        cfg.supabaseAnonKey || 'sb_publishable_1upD8FOxb7b6VEnDyF4mtQ_71f38mlN');
-    }
-    return sbClient;
-  }
-</script>
+  </script>
 </head>
-<body>
-
-<!-- CAMPAIGN BANNER -->
-<header class="site-head">
-<div class="campaign-bar">
-  <div class="cb-left"><span class="cb-pulse"></span><span class="cb-text-desktop">A PROJECT BY TENNIS ENTHUSIASTS</span><span class="cb-text-mobile"><b>FREE</b> TO START &middot; BUILT FOR PLAYERS<br>NO CARD, NO ACCOUNT NEEDED</span></div>
-  <div class="cb-mid">
-    <span><b>FREE</b> TO START</span>
-    <span>BUILT BY PLAYERS, FOR PLAYERS</span>
-    <span>NO CARD, NO ACCOUNT NEEDED</span>
-  </div>
-  <a class="cb-cta" href="#pledges">DONATE →</a>
-</div>
-
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#">
-    <div class="nav-logo-mark">
-      <svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true">
-        <defs><clipPath id="nbc"><circle cx="60" cy="60" r="54"/></clipPath></defs>
-        <circle cx="60" cy="60" r="54" fill="#a2d147"/>
-        <g clip-path="url(#nbc)">
-          <path d="M 12 25 Q 60 60 12 95" fill="none" stroke="#fafaf7" stroke-width="5.6" stroke-linecap="round"/>
-          <path d="M 108 25 Q 60 60 108 95" fill="none" stroke="#fafaf7" stroke-width="5.6" stroke-linecap="round"/>
-        </g>
-        <path d="M 44.9 46.2 L 74.1 46.2 L 74.1 53.6 L 64.1 53.6 L 64.1 77.2 L 54.8 77.2 L 54.8 53.6 L 44.9 53.6 Z" fill="#0a0e0a"/>
-      </svg>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="message" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3c.6 6.4 2.6 8.4 9 9-6.4.6-8.4 2.6-9 9-.6-6.4-2.6-8.4-9-9 6.4-.6 8.4-2.6 9-9ZM19 1v6m-3-3h6"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="logo" href="#top" aria-label="TEKRISE home"><img src="consultancy-assets/wordmark.webp" alt="TEKRISE" width="2172" height="724"></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu" hidden><span></span><span></span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#examples">AI in action</a>
+        <a href="#work">Our work</a>
+        <a href="#about-us">About us</a>
+      </nav>
+      <a class="button header-contact" href="#enquire">Get in touch <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
     </div>
-    <span class="nav-wordmark">TEKRISE</span>
-  </a>
-  <div class="nav-links">
-    <a href="#players">For Players</a>
-    <a href="#coaches">For Coaches</a>
-    <a href="#screens">App</a>
-    <a href="#how">How It Works</a>
-    <a href="/guides/">Guides</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#faq">FAQ</a>
-    <a href="#contact">Contact us</a>
-  </div>
-  <button class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileNav(this)"><span></span></button>
-  <div class="mobile-nav" aria-label="Mobile navigation">
-    <a href="#players" onclick="closeMobileNav()">For Players</a>
-    <a href="#coaches" onclick="closeMobileNav()">For Coaches</a>
-    <a href="#screens" onclick="closeMobileNav()">App</a>
-    <a href="#how" onclick="closeMobileNav()">How It Works</a>
-    <a href="/guides/" onclick="closeMobileNav()">Guides</a>
-    <a href="#pricing" onclick="closeMobileNav()">Pricing</a>
-    <a href="#faq" onclick="closeMobileNav()">FAQ</a>
-    <a href="#contact" onclick="closeMobileNav()">Contact us</a>
-  </div>
-  <!--div class="nav-right">
-    <div class="nav-signin">SIGN IN</div>
-    <a href="#pledges" class="btn-primary">SUPPORT US →</a>
-  </div-->
-</nav>
-</header>
-
-<main>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-left">
-    <div>
-      <div class="hero-eyebrow"><div class="eyebrow-dot"></div>AI TENNIS SWING ANALYSIS · OUT NOW</div>
-      <h1>SEE<br>WHAT<br><span class="hl">YOU MISS</span></h1>
-      <p class="hero-sub">Record a swing. Our AI tracks 12 body joints frame by frame, measures the angles that matter, and shows you exactly what to fix — whether you train with a coach or on your own.</p>
-      <div class="hero-ctas">
-        <button class="btn-hero" onclick="document.getElementById('players').scrollIntoView({behavior:'smooth'})">I'M A PLAYER <span class="arr">→</span></button>
-        <button class="btn-ghost" onclick="document.getElementById('coaches').scrollIntoView({behavior:'smooth'})">I'M A COACH →</button>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="intro">
+      <img class="harbour" fetchpriority="high" src="consultancy-assets/sydney.webp" alt="" width="1942" height="809">
+      <div class="wrap">
+        <div class="intro">
+          <p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Sydney, Australia</p>
+          <h1 id="intro">Practical AI for<br><span>your business.</span></h1>
+          <p class="lead">We build AI tools that take repetitive work off your hands, from entering orders to drafting replies.</p>
+          <div class="actions">
+            <a class="button" href="#enquire">Let’s talk <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+            <a class="text-link explore" href="#examples">See AI in action <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+        </div>
       </div>
-      <div class="hero-footnote">AVAILABLE NOW ON THE APP STORE AND GOOGLE PLAY · WORKS WITH OR WITHOUT A COACH</div>
-      <div class="hero-store-links">
-        <a class="store-icon-btn apple"  rel="noopener" title="Download on the App Store" href="https://apps.apple.com/app/id6776563439" target="_blank">
-          <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c.3-45.4 19.4-79.8 60.4-107.4-22.4-32.5-55.9-49.3-101.2-49.3-43 0-79.2 24.5-97.9 24.5-20.5 0-53.7-23.9-88.3-23.2-45.3.8-87.1 26.3-111 66.8-47.4 82.2-12.1 204 34 270.9 22.5 33 49.4 70 84.8 68.5 34.1-1.5 47.1-22.1 88.4-22.1 40.7 0 52.4 22.1 88.4 21.5 36.3-.6 59.2-33.5 81.4-66.7 25.6-38.4 36.2-75.4 36.6-77.4-1-.4-70.5-27-70.9-106.3zm-73.6-154.9c18.5-22.4 31-53.6 27.6-84.6-26.7 1-59.2 17.9-78.5 40.3-17.3 20.4-32.5 53.2-28.5 84.1 30.2 2.3 60.9-15.4 79.4-39.8z"/></svg>
-          <span class="sr-only">App Store</span>
-        </a>
-        <a class="store-icon-btn android"  rel="noopener" title="Get it on Google Play" href="https://play.google.com/store/apps/details?id=com.tekrise.aitennis" target="_blank">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M3.1 1.7 14.3 12 3.1 22.3c-.4.2-.8 0-.8-.5V2.2c0-.5.4-.8.8-.5Z"/>
-            <path fill="#34A853" d="M14.3 12 3.1 22.3c.1.1.3.1.4 0L20.6 14.5 14.3 12Z"/>
-            <path fill="#FBBC04" d="M14.3 12 20.6 9.5 3.5 1.7l10.8 10.3Z"/>
-            <path fill="#EA4335" d="M20.6 14.5 3.5 22.3c-.1.1-.3.1-.4 0L20.6 9.5v5Z"/>
+    </section>
+    <section class="wrap block services" id="services" aria-labelledby="help">
+      <p class="eyebrow">Our services</p>
+      <div class="section-line">
+        <h2 id="help">How we can help</h2>
+        <button class="text-link more" aria-expanded="false" aria-controls="catalogue" type="button" hidden><span>View all services</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+      </div>
+      <div class="offerings">
+        <article>
+          <svg class="drawing" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="25" cy="26" r="19" fill="#edf5ff"/><circle cx="25" cy="26" r="11.5" fill="white"/>
+            <path d="m25 26 17-17m-6 6 1-7 8-6-1 7 6-1-7 7h-7Z" fill="#b6d7ff" stroke-linejoin="round"/>
+            <circle cx="25" cy="26" r="3.5" fill="currentColor"/>
           </svg>
-          <span class="sr-only">Google Play</span>
-        </a>
-        <a class="store-icon-btn apk" data-apk-url rel="noopener" title="Download APK directly" href="https://dl.tekrise.app/tekrise-tennis.apk" target="_blank">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-          <span class="sr-only">Download APK</span>
-        </a>
-        <a class="store-icon-btn telegram" href="https://t.me/+8s8jccOt0UswNWY1" target="_blank" rel="noopener" title="Join our Telegram community">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-          <span class="sr-only">Telegram community</span>
-        </a>
+          <h3>AI consulting &amp; strategy</h3>
+          <p>Show us where your team loses time. We’ll help you decide what’s worth automating first.</p>
+        </article>
+        <article>
+          <svg class="drawing" viewBox="0 0 52 52" aria-hidden="true">
+            <path d="M25 8h7a11 11 0 0 1 11 11v7m-5-5 5 5 5-5M27 44h-7A11 11 0 0 1 9 33v-7m-5 5 5-5 5 5"/>
+            <rect x="3.5" y="3" width="14" height="14" rx="4" fill="#e1efff"/>
+            <rect x="34.5" y="34.5" width="14" height="14" rx="4" fill="#e1efff"/>
+            <path d="M26 15c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z" fill="#bad8ff"/>
+          </svg>
+          <h3>AI agents &amp; automation</h3>
+          <p>Let AI read enquiries, find the right information and draft replies for your team to check.</p>
+        </article>
+        <article>
+          <svg class="drawing" viewBox="0 0 52 52" aria-hidden="true">
+            <rect x="3" y="6" width="46" height="39" rx="5" fill="#edf5ff"/>
+            <path d="M3 16h46M10 11h.5m5 0h.5m5 0h.5M18 25l-6 6 6 5m15-11 6 6-6 5m-4-13-6 15"/>
+          </svg>
+          <h3>Software &amp; integration</h3>
+          <p>We build custom software and connect your existing systems so staff only enter information once.</p>
+        </article>
+        <article>
+          <svg class="drawing" viewBox="0 0 52 52" aria-hidden="true">
+            <path d="M9 21v12q16 14 33 0V21" fill="#edf5ff"/>
+            <path d="m2 18 24-12 24 12-24 12Z" fill="#d9ebff"/>
+            <path d="M26 18 46 27v11"/><circle cx="46" cy="40" r="2.5" fill="currentColor"/>
+          </svg>
+          <h3>Training &amp; support</h3>
+          <p>Learn to use AI on tasks your team does every day, with ongoing help when things change.</p>
+        </article>
       </div>
-    </div>
-  </div>
-
-  <div class="hero-right">
-    <div class="hero-ghost">74</div>
-    <div class="hero-corner"><strong>LIVE / SESSION 12</strong><br><span>FOREHAND · DTL</span></div>
-    <div class="hero-phone">
-      <div class="phone-shell">
-        <div class="phone-screen">
-          <div class="phone-status"><span>9:41</span><span>●●●</span></div>
-          <div class="d-greet">
-            <div>
-              <div class="d-greet-date">SUN · MAY 17</div>
-              <div class="d-greet-name">Morning, Jane.</div>
+      <div id="catalogue">
+        <h3>All services</h3>
+        <dl>
+          <div><dt>AI consulting and strategy</dt><dd>Compare possible projects by effort, risk and the time each could save.</dd></div>
+          <div><dt>AI agents</dt><dd>Build an assistant that can look up records and prepare the next step for approval.</dd></div>
+          <div><dt>Business process automation</dt><dd>Route new requests to the right person and follow up on missing details.</dd></div>
+          <div><dt>Custom software development</dt><dd>Give your team an app or portal designed around how they work.</dd></div>
+          <div><dt>AI integration</dt><dd>Connect AI to selected files and systems with access you control.</dd></div>
+          <div><dt>AI training and workshops</dt><dd>Practise using AI on familiar tasks and checking its answers.</dd></div>
+          <div><dt>Ongoing AI support</dt><dd>Get help with issues and adjust your tools as your business changes.</dd></div>
+          <div><dt>Microsoft Copilot</dt><dd>Set up Copilot and help staff use it in Microsoft 365.</dd></div>
+          <div><dt>Dynamics 365 and Power Platform</dt><dd>Customise customer records and automate work across Microsoft apps.</dd></div>
+          <div><dt>Website development</dt><dd>Build a new site or connect an existing one to your business systems.</dd></div>
+          <div><dt>AI creative services</dt><dd>Create images and video for your website and marketing.</dd></div>
+          <div><dt>AI-powered software development</dt><dd>Help developers use AI to plan changes, write code and run tests.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="examples block" id="examples" aria-labelledby="tasks">
+      <div class="wrap example-layout">
+        <div class="chooser">
+          <p class="eyebrow">AI in action</p>
+          <h2 id="tasks">What takes up your team’s time?</h2>
+          <p>Choose a task to see how AI could help. These examples use fictional details.</p>
+          <div class="options" role="group" aria-label="Example tasks" hidden>
+            <button type="button" aria-pressed="true" aria-controls="enquiries">Answering enquiries<svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+            <button type="button" aria-pressed="false" aria-controls="orders">Entering orders<svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+            <button type="button" aria-pressed="false" aria-controls="meetings">Following up meetings<svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+          </div>
+        </div>
+        <div class="samples" aria-live="polite" aria-atomic="true">
+          <article id="enquiries">
+            <h3><svg class="icon" aria-hidden="true"><use href="#message"/></svg> Customer email</h3>
+            <p>“We’re moving to Parramatta next month. Can you visit our new office and set up ten workstations?”</p>
+            <div class="response">
+              <h3><svg class="icon" aria-hidden="true"><use href="#spark"/></svg> Draft reply</h3>
+              <p>“Thanks for getting in touch. What day are you moving, and will the desks and computers be on site? I’ll check when our team can come to Parramatta.”</p>
             </div>
-            <div class="d-avatar">JC</div>
-          </div>
-          <div class="d-card">
-            <div class="d-card-lbl">TECHNIQUE SCORE</div>
-            <div class="d-score">74</div>
-            <div class="d-delta">
-              <span class="d-delta-lbl">— 12 SESSIONS</span>
-              <span class="d-badge">↑ +19 / MO</span>
+            <p class="review">Your team checks availability before sending a reply.</p>
+          </article>
+          <article id="orders">
+            <h3><svg class="icon" aria-hidden="true"><use href="#message"/></svg> Order request</h3>
+            <p>“Please send 12 blue work shirts in medium to our Alexandria shop on Thursday. Our order number is 7062.”</p>
+            <div class="response">
+              <h3><svg class="icon" aria-hidden="true"><use href="#spark"/></svg> Draft order</h3>
+              <dl class="record">
+                <div><dt>Reference</dt><dd>7062</dd></div><div><dt>Item</dt><dd>12 × blue work shirt, M</dd></div>
+                <div><dt>Delivery</dt><dd>Alexandria, Thursday</dd></div><div><dt>Missing</dt><dd>Street address</dd></div>
+              </dl>
             </div>
-          </div>
-          <div class="d-bars">
-            <div class="d-bar-row"><div class="d-bar-lbl">FOOTWORK</div><div class="d-bar-track"><div class="d-bar-fill" style="width:82%;background:var(--ink)"></div></div><div class="d-bar-num">82</div></div>
-            <div class="d-bar-row"><div class="d-bar-lbl">RACKET</div><div class="d-bar-track"><div class="d-bar-fill" style="width:68%;background:var(--tangerine)"></div></div><div class="d-bar-num">68</div></div>
-            <div class="d-bar-row"><div class="d-bar-lbl">FOLLOW-THRU</div><div class="d-bar-track"><div class="d-bar-fill" style="width:71%;background:var(--ink)"></div></div><div class="d-bar-num">71</div></div>
-          </div>
-          <div style="flex:1"></div>
-          <div class="d-cta">
-            <div class="d-cta-ico">+</div>
-            <div class="d-cta-txt">ANALYSE NEW SWING</div>
-            <div class="d-cta-arr">→</div>
-          </div>
-          <div class="d-nav">
-            <div class="d-nav-item" style="opacity:1">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11L12 4l9 7v9a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>
-              <div class="d-nav-lbl">HOME</div>
-              <div class="d-nav-dot"></div>
+            <p class="review">A staff member confirms the address and delivery date.</p>
+          </article>
+          <article id="meetings">
+            <h3><svg class="icon" aria-hidden="true"><use href="#message"/></svg> Meeting notes</h3>
+            <p>“Jo will send the floor plan by Friday. Sam will check access with the building manager. We still need someone to organise parking.”</p>
+            <div class="response">
+              <h3><svg class="icon" aria-hidden="true"><use href="#spark"/></svg> Suggested actions</h3>
+              <dl class="record">
+                <div><dt>Jo</dt><dd>Send floor plan by Friday</dd></div>
+                <div><dt>Sam</dt><dd>Confirm building access</dd></div>
+                <div><dt>Unassigned</dt><dd>Arrange parking</dd></div>
+              </dl>
             </div>
-            <div class="d-nav-item" style="opacity:.4">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="13" height="12" rx="1"/><path d="M16 10l5-3v10l-5-3z"/></svg>
-              <div class="d-nav-lbl">ANALYSE</div>
-            </div>
-            <div class="d-nav-item" style="opacity:.4">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="1"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="17" y2="13"/><line x1="7" y1="17" x2="13" y2="17"/></svg>
-              <div class="d-nav-lbl">DRILLS</div>
-            </div>
-            <div class="d-nav-item" style="opacity:.4">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,17 9,11 13,15 21,6"/><polyline points="15,6 21,6 21,12"/></svg>
-              <div class="d-nav-lbl">TRACK</div>
-            </div>
-          </div>
+            <p class="review">The organiser checks the list and assigns the open task.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- TICKER -->
-<div class="ticker">
-  <div class="ticker-track">
-    <span>FOREHAND</span><span class="sep">◆</span><span>BACKHAND</span><span class="sep">◆</span>
-    <span>SERVE</span><span class="sep">◆</span>
-    <span>12 JOINTS TRACKED</span><span class="sep">◆</span>
-    <span>ON-DEVICE POSE TRACKING</span><span class="sep">◆</span>
-    <span>FOREHAND</span><span class="sep">◆</span><span>BACKHAND</span><span class="sep">◆</span>
-    <span>SERVE</span><span class="sep">◆</span>
-   <span>12 JOINTS TRACKED</span><span class="sep">◆</span>
-    <span>ON-DEVICE POSE TRACKING</span><span class="sep">◆</span>
-  </div>
-</div>
-
-<!-- TWO TRACKS: PLAYERS / COACHES -->
-<section id="players">
-  <div class="wrap">
-    <div class="eyebrow">ONE APP · TWO WAYS IN</div>
-    <h2 class="sec-title" style="margin-bottom:28px;">Built for players —<br>and the coaches behind them.</h2>
-    <div class="tracks">
-      <div class="track">
-        <div class="track-eyebrow">— FOR PLAYERS</div>
-        <h3>See what you<br>can't see.</h3>
-        <p class="track-sub">Most technique errors are invisible to the naked eye. TEKRISE shows you exactly what your swing is doing — and what to work on next.</p>
-        <div class="track-list">
-          <div class="track-pt"><span><strong>Training with a coach?</strong> Practise the right things between lessons and arrive already improving.</span></div>
-          <div class="track-pt"><span><strong>No coach?</strong> Get clear, technical feedback on every swing and improve on your own schedule.</span></div>
-          <div class="track-pt"><span>Track your progress across every session and every shot type.</span></div>
-        </div>
-        <button class="btn-hero" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">SEE HOW IT WORKS <span class="arr">→</span></button>
-      </div>
-      <div class="track coach">
-        <div class="track-eyebrow">— FOR COACHES</div>
-        <h3>Your students'<br>homework, handled.</h3>
-        <p class="track-sub">TEKRISE is the homework, not the teacher. It keeps your students practising what you taught — and shows you what they did between lessons.</p>
-        <div class="track-list">
-          <div class="track-pt"><span>Students arrive having grooved the right patterns — so you coach the high-value stuff.</span></div>
-          <div class="track-pt"><span>A dashboard into every student's between-session practice.</span></div>
-          <div class="track-pt"><span>Helps you manage more students effectively.</span></div>
-        </div>
-        <button class="btn-hero" style="background:var(--lime);color:var(--ink);" onclick="document.getElementById('coaches').scrollIntoView({behavior:'smooth'})">HOW WE WORK WITH COACHES <span style="color:var(--ink);">→</span></button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FUNDING STATUS -->
-<section class="funding" id="funding">
-  <div class="funding-grid">
-    <div>
-      <div class="f-eyebrow">SUPPORT THE PROJECT</div>
-      <h2 class="f-title">Help keep<br>TEKRISE <em>going</em>.</h2>
-      <p class="f-sub">Tennis is one of the hardest sports to master — and building a tool that genuinely helps has meant overcoming a lot of hurdles. We're not perfect yet, and we're improving it every week.</p>
-      <p class="f-sub">Our promise: there will always be a <strong>free tier</strong>, so anyone can get real feedback on their game — with a coach or without one. No credit card, no account required to start. Paid plans and donations are what cover the server and AI costs behind every analysis.</p>
-      <a class="fr-cta" href="#" onclick="openPledge();return false;" style="max-width:300px;">DONATE VIA KO-FI →</a>
-      <div class="f-stat-l" style="margin-top:14px;">NO PRESSURE · GIVE WHAT FEELS RIGHT · THERE IS ALWAYS A FREE TIER</div>
-    </div>
-
-    <div class="funding-right">
-      <div class="fr-corner">★ TENNIS ENTHUSIASTS</div>
-      <div class="fr-lbl">— WHERE YOUR DONATION GOES</div>
-      <div class="fr-title">A little goes<br>a long way.</div>
-      <div class="fr-list">
-        <div class="fr-item">Keeps the free tier open to players who can't afford coaching</div>
-        <div class="fr-item">Pays the server &amp; AI costs behind every analysis</div>
-        <div class="fr-item">Funds new shot types, drills and features</div>
-        <div class="fr-item">Keeps us independent — no investors pulling the strings</div>
-        <div class="fr-item">Helps us bring TEKRISE to more players, on more devices</div>
-      </div>
-      <a class="fr-cta" href="#" onclick="openPledge();return false;">DONATE NOW →</a>
-      <div class="fr-note">DONATIONS HANDLED SECURELY BY KO-FI</div>
-    </div>
-  </div>
-</section>
-<!-- APP SCREENS GALLERY -->
-<section class="app-gallery" id="screens">
-  <div class="app-gallery-wrap">
-    <div class="eyebrow">A LOOK INSIDE THE APP</div>
-    <h2 class="sec-title">A look inside<br>the <em>app</em>.</h2>
-    <p class="lead">Real screens from TEKRISE. Record a swing, see your findings ranked by what matters most, follow a drill plan, and watch your progress build over time.</p>
-
-    <div class="screens-row">
-      <div class="screen-card">
-        <div class="screen-frame"><img src="app_screens/record.jpg" alt="TEKRISE record and upload tennis swing screen" loading="lazy" width="1440" height="2936"></div>
-        <div class="screen-num">01</div>
-        <div class="screen-name">ANALYSE</div>
-        <div class="screen-desc">RECORD/UPLOAD SWING</div>
-      </div>
-      <div class="screen-card">
-        <div class="screen-frame"><img src="app_screens/results.jpg" alt="TEKRISE AI tennis swing analysis results screen" loading="lazy" width="1440" height="2936"></div>
-        <div class="screen-num">02</div>
-        <div class="screen-name">RESULTS</div>
-        <div class="screen-desc">AI FINDINGS</div>
-      </div>
-      <div class="screen-card">
-        <div class="screen-frame"><img src="app_screens/dashboard.jpg" alt="TEKRISE tennis training dashboard with technique score" loading="lazy" width="1440" height="2936"></div>
-        <div class="screen-num">03</div>
-        <div class="screen-name">DASHBOARD</div>
-        <div class="screen-desc">TECHNIQUE SCORE</div>
-      </div>
-      <div class="screen-card">
-        <div class="screen-frame"><img src="app_screens/drills.jpg" alt="TEKRISE tennis drills and daily training plan screen" loading="lazy" width="1440" height="2936"></div>
-        <div class="screen-num">04</div>
-        <div class="screen-name">DRILLS</div>
-        <div class="screen-desc">DAILY PLAN</div>
-      </div>
-      <div class="screen-card">
-        <div class="screen-frame"><img src="app_screens/progress.jpg" alt="TEKRISE tennis progress tracking screen" loading="lazy" width="1440" height="2936"></div>
-        <div class="screen-num">05</div>
-        <div class="screen-name">PROGRESS</div>
-        <div class="screen-desc">4-WEEK TREND</div>
-      </div>
-      <div class="screen-card">
-        <div class="screen-frame"><img src="app_screens/improvements.jpg" alt="TEKRISE tennis technique improvements screen" loading="lazy" width="1440" height="2936"></div>
-        <div class="screen-num">06</div>
-        <div class="screen-name">IMPROVEMENTS</div>
-        <div class="screen-desc">HOW TO IMPROVE</div>
-      </div>
-    </div>
-
-    <div class="app-gallery-foot">
-      <div class="agf-l">→ <b>DIFFERENT SHOT TYPES</b> · iOS AND ANDROID APPS</div>
-      <a class="agf-cta" href="#" onclick="openPledge();return false;">SUPPORT TEKRISE →</a>
-    </div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <div class="how-grid">
-      <div class="how-left">
-        <div class="eyebrow">4-STEP PROCESS</div>
-        <h2 class="sec-title">HOW IT<br>WORKS</h2>
-        <div style="margin-top:36px;">
-          <div class="how-step">
-            <div class="how-n">01</div>
-            <div><div class="how-title">Record your swing <span class="tag">ON YOUR PHONE</span></div>
-            <div class="how-desc">Prop up your phone or ask a friend. Any angle works — side-on gives the most data. 15–60 seconds of footage is plenty.</div></div>
-          </div>
-          <div class="how-step">
-            <div class="how-n">02</div>
-            <div><div class="how-title">AI tracks your body frame by frame <span class="tag">ON-DEVICE · INSTANT</span></div>
-            <div class="how-desc">Pose tracking runs on your phone — ML Kit on Android, Apple Vision on iOS — following 12 body joints frame by frame. On Android, racquet and ball detection runs on-device alongside it. Your full recording never leaves the device.</div></div>
-          </div>
-          <div class="how-step">
-            <div class="how-n">03</div>
-            <div><div class="how-title">You get a full coaching report <span class="tag lime">IMPROVEMENTS RANKED</span></div>
-            <div class="how-desc">Findings ranked by severity. Personalised drill plan. Progress tracked across every session.</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- GUIDES -->
-<section id="guides">
-  <div class="wrap">
-    <div class="eyebrow">TENNIS TECHNIQUE GUIDES</div>
-    <h2 class="sec-title" style="margin-bottom:14px;">Learn the technique, free.</h2>
-    <p style="font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:680px;">Everything TEKRISE measures, written up properly &mdash; what each swing fault is, the healthy range for it, and how to fix it. Useful whether or not you use the app.</p>
-
-    <div class="gl-grid">
-      <a class="gl-item" href="/guides/tennis-swing-faults">
-        <div class="gl-k">GLOSSARY</div>
-        <div class="gl-t">Tennis swing faults, measured</div>
-        <div class="gl-d">Every technique fault we detect, with the exact measurement, the healthy range, and how to fix it &mdash; plus which one to fix first.</div>
-      </a>
-      <a class="gl-item" href="/guides/how-to-improve-your-forehand">
-        <div class="gl-k">GUIDE</div>
-        <div class="gl-t">How to improve your forehand</div>
-        <div class="gl-d">The five changes that actually move a club-level forehand, the order to do them in, and how to film your swing usefully.</div>
-      </a>
-      <a class="gl-item" href="/guides/ai-tennis-swing-analysis-explained">
-        <div class="gl-k">GUIDE</div>
-        <div class="gl-t">How accurate is AI swing analysis?</div>
-        <div class="gl-d">What happens to your video, what a phone camera measures reliably, what it cannot &mdash; and an honest comparison with a human coach.</div>
-      </a>
-      <a class="gl-item" href="/guides/practice-tennis-alone">
-        <div class="gl-k">GUIDE</div>
-        <div class="gl-t">How to practise tennis alone</div>
-        <div class="gl-d">Why solo practice often produces no improvement, how to structure a session that does, and how to track progress with nobody watching.</div>
-      </a>
-    </div>
-
-    <p style="margin-top:22px;"><a href="/guides/" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--ink);">ALL GUIDES &rarr;</a></p>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing" style="background:var(--cream2);">
-  <div class="wrap">
-    <div class="eyebrow">PRICING</div>
-    <h2 class="sec-title" style="margin-bottom:14px;">What TEKRISE costs.</h2>
-    <p style="font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:680px;">TEKRISE is free to start. The free plan gives you <strong>full AI swing analyses</strong>, funded by a short ad while your swing is being analysed &mdash; no credit card and no account required. Paid plans raise the limit and remove the ads.</p>
-
-    <div class="pricing-grid">
-      <div class="price-card">
-        <div class="price-name">Free</div>
-        <div class="price-amt">$0</div>
-        <div class="price-per">FOREVER</div>
-        <div class="price-quota"><strong>Free analyses included</strong><br>Ad-supported. No card, no account needed.</div>
-      </div>
-      <div class="price-card">
-        <div class="price-name">Plus</div>
-        <div class="price-amt">$14.90</div>
-        <div class="price-per">PER MONTH</div>
-        <div class="price-quota"><strong>10 analyses per day</strong><br>No ads.</div>
-      </div>
-      <div class="price-card feat">
-        <span class="price-tag">MOST POPULAR</span>
-        <div class="price-name">Pro</div>
-        <div class="price-amt">$29.90</div>
-        <div class="price-per">PER MONTH</div>
-        <div class="price-quota"><strong>30 analyses per day</strong><br>No ads. New subscribers get 50% off the first 3 months.</div>
-      </div>
-      <div class="price-card">
-        <div class="price-name">Ultra</div>
-        <div class="price-amt">$69.90</div>
-        <div class="price-per">PER MONTH</div>
-        <div class="price-quota"><strong>200 analyses per day</strong><br>No ads. For coaches and high-volume users.</div>
-      </div>
-    </div>
-
-    <div class="price-note">PRICES IN USD &middot; ANNUAL PLANS AVAILABLE AT A DISCOUNT &middot; BILLED BY THE APP STORE OR GOOGLE PLAY &middot; CANCEL ANYTIME</div>
-    <p style="margin-top:18px;"><a href="/pricing" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--ink);">FULL PRICING DETAILS &rarr;</a></p>
-  </div>
-</section>
-
-<!-- PLEDGE TIERS -->
-<section id="pledges">
-  <div class="wrap">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;flex-wrap:wrap;gap:16px;">
-      <div>
-        <div class="eyebrow">DONATE · NO SUBSCRIPTION, NO PRESSURE</div>
-        <h2 class="sec-title">Chip in what<br>feels right.</h2>
-      </div>
-      <div style="text-align:right;max-width:320px;">
-        <div style="font-size:14px;line-height:1.55;color:var(--ink-soft);">These are donations, not subscriptions — just a few friendly amounts to say thanks. Any amount helps, and it all goes through Ko-fi.</div>
-      </div>
-    </div>
-
-    <div class="pledges-grid">
-
-      <!-- Donation: Coffee -->
-      <div class="pledge">
-        <div class="pl-name">Coffee</div>
-        <div class="pl-sub">A SMALL THANK-YOU</div>
-        <div class="pl-price-row">
-          <span class="pl-amount">$5</span>
-        </div>
-        <div class="pl-feats">
-          <div class="pl-feat">Buy the team a coffee</div>
-          <div class="pl-feat">Keeps us caffeinated and coding</div>
-          <div class="pl-feat">Every little bit genuinely helps</div>
-        </div>
-        <button class="pl-cta" onclick="openPledge()">DONATE $5 <span>→</span></button>
-      </div>
-
-      <!-- Donation: Supporter (featured) -->
-      <div class="pledge featured">
-        <div class="pl-ribbon best">MOST LOVED</div>
-        <div class="pl-name">Supporter</div>
-        <div class="pl-sub">KEEP IT RUNNING</div>
-        <div class="pl-price-row">
-          <span class="pl-amount">$15</span>
-        </div>
-        <div class="pl-feats">
-          <div class="pl-feat">Helps cover server &amp; AI costs</div>
-          <div class="pl-feat">Keeps the free tier open for players who need it</div>
-          <div class="pl-feat">Our heartfelt thanks</div>
-        </div>
-        <button class="pl-cta" onclick="openPledge()">DONATE $15 <span>→</span></button>
-      </div>
-
-      <!-- Donation: Champion -->
-      <div class="pledge">
-        <div class="pl-name">Champion</div>
-        <div class="pl-sub">FUEL WHAT'S NEXT</div>
-        <div class="pl-price-row">
-          <span class="pl-amount">$50</span>
-        </div>
-        <div class="pl-feats">
-          <div class="pl-feat">Funds new features and shot types</div>
-          <div class="pl-feat">Keeps the project independent</div>
-          <div class="pl-feat">You're a legend — thank you</div>
-        </div>
-        <button class="pl-cta" onclick="openPledge()">DONATE $50 <span>→</span></button>
-      </div>
-
-    </div>
-    <div style="text-align:center;margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--ink-soft);">PREFER A DIFFERENT AMOUNT? KO-FI LETS YOU GIVE ANYTHING YOU LIKE — EVEN $2 HELPS.</div>
-
-    <!-- Trust bar -->
-    <div class="trust-bar">
-      <div class="trust">
-        <div class="trust-ico">🔒</div>
-        <div><div class="trust-title">SECURE</div><div class="trust-sub">PAYMENTS VIA KO-FI</div></div>
-      </div>
-      <div class="trust">
-        <div class="trust-ico">🎾</div>
-        <div><div class="trust-title">BY ENTHUSIASTS</div><div class="trust-sub">AN INDEPENDENT PROJECT</div></div>
-      </div>
-      <div class="trust">
-        <div class="trust-ico">💚</div>
-        <div><div class="trust-title">100% OPTIONAL</div><div class="trust-sub">ALWAYS A FREE TIER</div></div>
-      </div>
-      <div class="trust">
-        <div class="trust-ico">⚡</div>
-        <div><div class="trust-title">EVERY BIT HELPS</div><div class="trust-sub">GIVE WHAT FEELS RIGHT</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ROADMAP -->
-<section id="roadmap">
-  <div class="wrap">
-    <div class="eyebrow">DEVELOPMENT ROADMAP</div>
-    <h2 class="sec-title" style="margin-bottom:32px;">What we're<br>building &amp; when.</h2>
-
-    <div class="roadmap">
-      <div class="road-step done">
-        <div class="road-status"><div class="road-dot"></div>SHIPPED</div>
-        <div class="road-date">Q1 2026</div>
-        <div class="road-title">Core AI engine</div>
-        <div class="road-list"><span>On-device pose tracking</span><span>AI coaching engine</span><span>Forehand analysis MVP</span></div>
-      </div>
-      <div class="road-step done">
-        <div class="road-status"><div class="road-dot"></div>SHIPPED</div>
-        <div class="road-date">Q2 2026</div>
-        <div class="road-title">Closed alpha</div>
-        <div class="road-list"><span>On-device pose tracking</span><span>Racquet &amp; ball detection</span><span>Drill recommendations</span></div>
-      </div>
-      <div class="road-step done">
-        <div class="road-status"><div class="road-dot"></div>SHIPPED</div>
-        <div class="road-date">Q3 2026</div>
-        <div class="road-title">Public beta</div>
-        <div class="road-list"><span>Android open beta</span><span>Different shot types</span><span>Progress tracking</span></div>
-      </div>
-      <div class="road-step now">
-        <div class="road-status"><div class="road-dot"></div>AVAILABLE NOW</div>
-        <div class="road-date">Q3 2026</div>
-        <div class="road-title">v1.0 launch</div>
-        <div class="road-list"><span>Live on the App Store</span><span>Live on Google Play</span><span>Coach tools</span></div>
-      </div>
-      <div class="road-step">
-        <div class="road-status"><div class="road-dot"></div>PLANNED</div>
-        <div class="road-date">2027+</div>
-        <div class="road-title">Real-time overlay</div>
-        <div class="road-list"><span>Live on-court feedback</span><span>Web dashboard</span><span>More sports</span></div>
-      </div>
-    </div>
-
-    <!-- STRETCH GOALS -->
-    <div style="margin-top:48px;">
-      <div class="eyebrow">ON THE HORIZON</div>
-      <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;letter-spacing:-0.01em;margin-bottom:8px;">Where we'd love to take it.</h3>
-      <p style="font-size:14px;color:var(--ink-soft);line-height:1.55;max-width:600px;">Your donations help us build the next thing. Here's what's on our wishlist — no promises on dates, just where we're headed.</p>
-
-      <div class="stretch-grid">
-        <div class="stretch">
-          <div class="stretch-lbl">WISHLIST</div>
-          <div class="stretch-title">Smartwatch app</div>
-          <div class="stretch-desc">Track movement &amp; heart rate during play, synced with your swing analyses.</div>
-        </div>
-        <div class="stretch">
-          <div class="stretch-lbl">WISHLIST</div>
-          <div class="stretch-title">Tools for coaches</div>
-          <div class="stretch-desc">Tools to help coaches analyze and improve their players' performance.</div>
-        </div>
-        <div class="stretch">
-          <div class="stretch-lbl">WISHLIST</div>
-          <div class="stretch-title">More sports</div>
-          <div class="stretch-desc">The same swing-analysis engine, extended to other racquet sports.</div>
-        </div>
-        <div class="stretch">
-          <div class="stretch-lbl">WISHLIST</div>
-          <div class="stretch-title">Community features</div>
-          <div class="stretch-desc">Connect with other players, share insights, and build a supportive community around your tennis journey.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <div class="about-split">
-      <div class="about-l">
-        <div class="eyebrow">OUR MISSION</div>
-        <h2 class="sec-title" style="font-size:clamp(40px,4vw,56px);margin-bottom:20px;">We make<br>practice count.</h2>
-        <p style="font-size:16px;line-height:1.6;color:var(--ink-soft);">106 million people play tennis, and almost all of them practise without anyone watching. Between lessons — or with no coach at all — they groove the same mistakes, because they can't see what their swing is actually doing.</p>
-        <p style="font-size:16px;line-height:1.6;color:var(--ink-soft);margin-top:14px;"><strong>We don't replace coaches — we make their work stick.</strong> TEKRISE is the feedback loop for everything that happens between lessons.</p>
-      </div>
-      <div class="about-r">
-        <div class="about-ghost">SEE</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--ink);opacity:.65;margin-bottom:10px;position:relative;z-index:1;">WHAT THE NAKED EYE MISSES</div>
-        <div class="about-big" style="position:relative;z-index:1;">See it.<br>Fix it.</div>
-        <p style="font-size:16px;line-height:1.5;color:var(--ink-soft);margin-top:16px;max-width:380px;position:relative;z-index:1;">Most players plateau not because they aren't trying, but because they literally can't see what they're doing wrong. TEKRISE shows you — frame by frame.</p>
-      </div>
-    </div>
-    
-  </div>
-</section>
-
-<!-- TEAM -->
-<section id="team">
-  <div class="wrap">
-    <div class="eyebrow">WHO'S BEHIND TEKRISE</div>
-    <h2 class="sec-title" style="margin-bottom:24px;">Made by players.</h2>
-
-    <p style="font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:640px;">TEKRISE is a small, independent project built by tennis enthusiasts — people who love the game, got tired of plateauing, and wanted honest feedback that didn't cost a fortune. We're not a big company and we don't have outside investors. That's exactly why your support matters: it keeps us independent, and it keeps the free tier open.</p>
-    <p style="font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:640px;margin-top:16px;">I built TEKRISE because the feedback that actually changes your technique — someone watching closely and telling you what your body just did — is expensive, occasional, and unavailable to most players. A phone camera plus on-device pose tracking can give you a useful slice of that on every practice session, for free. It is not a coach, and I say so throughout this site — including on the <a href="/guides/tennis-swing-faults" style="color:var(--ink);text-decoration:underline;text-underline-offset:2px;">page where every measurement it makes is published</a>, limits and all.</p>
-    <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink-fog);margin-top:18px;">— FOUNDER, TEKRISE</p>
-  </div>
-</section>
-
-<!-- BACKERS FEED -->
-<section id="backers" style="background:var(--cream2);">
-  <div class="wrap">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;flex-wrap:wrap;gap:16px;">
-      <div>
-        <div class="eyebrow">SUPPORTERS</div>
-        <h2 class="sec-title" style="font-size:clamp(40px,4vw,52px);">Be one of our<br>first supporters.</h2>
-      </div>
-    </div>
-    <p style="font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:600px;margin-bottom:24px;">We're just getting started — there's no big crowd to point to yet, and we'd rather be honest about that than fake it. Every early supporter genuinely helps prove this can work. With your blessing, we'll add your first name to a thank-you wall right here.</p>
-    <a class="agf-cta" href="#" onclick="openPledge();return false;" style="background:var(--ink);color:var(--lime);">BECOME A SUPPORTER →</a>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq">
-  <div class="wrap">
-    <div class="eyebrow">FREQUENTLY ASKED</div>
-    <h2 class="sec-title" style="margin-bottom:32px;">Got questions?<br>We've got answers.</h2>
-
-    <div class="faq-grid">
-      <div class="faq-item open">
-        <button type="button" class="faq-q" aria-expanded="true" onclick="toggleFaq(this)">Will TEKRISE replace my tennis coach?</button>
-        <div class="faq-a"><div class="faq-a-inner">No — and it's not meant to. TEKRISE does one thing: it measures your swing and shows you what's happening. That's maybe 10–15% of what a great coach does — it can't read your opponent, run live drills, feed balls, fix your grip mid-swing, or keep you motivated. Think of it as the slow-motion replay and the measuring tape: <strong>the eye, not the coach.</strong></div></div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">I don't have a coach — is this still for me?</button>
-        <div class="faq-a"><div class="faq-a-inner">Absolutely. If you practise on your own, TEKRISE gives you the clear, technical feedback that's otherwise hard to get without someone watching — so you work on the right thing next instead of grooving the same mistake. Improve on your own schedule, at your own pace.</div></div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">I'm a coach — how does TEKRISE help me?</button>
-        <div class="faq-a"><div class="faq-a-inner">It solves your biggest problem: students reinforcing bad habits in the six days between lessons. They arrive having practised the right things, so you spend less time repeating corrections and more on strategy, footwork and match play. A Coach dashboard shows what each student worked on, and you earn a share on every student you refer. <a href="#coaches" style="color:inherit;font-weight:700;">See For Coaches →</a></div></div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Is the app really free?</button>
-        <div class="faq-a"><div class="faq-a-inner">It's free to start — no credit card, no account required — and there will always be a free tier. You get AI swing analysis on the free plan, funded by a short ad while your swing is being analysed. Running it isn't free for us (servers and AI cost money on every analysis), so there are optional paid subscriptions that lift the daily limit and remove the ads.</div></div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Where does my donation go?</button>
-        <div class="faq-a"><div class="faq-a-inner">Straight into keeping TEKRISE alive: the server and AI costs behind every analysis, new features and shot types, and the time it takes to keep improving the app. Donations help keep the free tier as generous as we can make it. We're an independent project with no outside investors.</div></div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">How accurate is the AI?</button>
-        <div class="faq-a"><div class="faq-a-inner">TEKRISE tracks your body pose frame-by-frame on-device and checks your racket using AI vision around the moment of impact. It's genuinely useful for spotting technique patterns and tracking change over time — but it's an estimate from a single phone camera, not a motion-capture lab. We're honest about that: it's a guide, not gospel, but it will keep getting better.</div></div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">How do I support TEKRISE?</button>
-        <div class="faq-a"><div class="faq-a-inner">The easiest way is a one-off donation via Ko-fi — give whatever feels right, even a couple of dollars helps. You can also help by telling a hitting partner about the app, or sending us feedback so we can make it better. Questions? Email <strong><a href="mailto:hello@tekrise.app">hello@tekrise.app</a></strong>.</div></div>
-      </div>
-    </div>
-    <p style="margin-top:26px;"><a href="/faq" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--ink);">ALL FREQUENTLY ASKED QUESTIONS &rarr;</a></p>
-  </div>
-</section>
-
-<!-- FOR COACHES (detail) -->
-<section id="coaches" style="background:var(--ink);color:var(--cream);border-top:1px solid rgba(255,255,255,.06);">
-  <div class="wrap">
-    <div class="eyebrow" style="color:rgba(250,250,247,.5);">FOR COACHES · PARTNER WITH US</div>
-    <h2 class="sec-title" style="color:var(--cream);">TEKRISE works for you.</h2>
-    <p class="lead" style="font-size:16px;line-height:1.55;color:rgba(250,250,247,.65);max-width:560px;margin:18px 0 44px;">A good coach gives an hour a week. The other six days, students practise blind — and quietly undo your work. TEKRISE closes that gap, and we make it worth your while.</p>
-    <div class="coach-models">
-      <div class="cmodel"><div class="cmodel-n">01</div><div class="cmodel-t">Coach dashboard</div><div class="cmodel-d">See exactly what each student practised between lessons. Walk in already knowing what to work on.</div></div>
-      <div class="cmodel"><div class="cmodel-n">02</div><div class="cmodel-t">Revenue share</div><div class="cmodel-d">Earn a recurring share on every student who subscribes through your referral. Genuine supplementary income.</div></div>
-      <div class="cmodel"><div class="cmodel-n">03</div><div class="cmodel-t">Certified Coach badge</div><div class="cmodel-d">Get listed in our in-app coach directory, so TEKRISE becomes a channel that sends new students your way.</div></div>
-      <div class="cmodel"><div class="cmodel-n">04</div><div class="cmodel-t">Your brand, your link</div><div class="cmodel-d">Share a coach-branded link, so students feel they're using your programme — a recommendation, not a competitor.</div></div>
-    </div>
-    <div class="coach-cta-row">
-      <div class="coach-cta-txt">Run a club or coach a full roster? Let's set you up with team access and a partner deal that fits.</div>
-      <a class="agf-cta" href="#contact" onclick="var r=Array.from(document.querySelectorAll('.rchip')).find(function(c){return c.textContent.trim()==='Coach';}); if(r){selectRole(r);}">PARTNER WITH US →</a>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap">
-    <div class="eyebrow" style="margin-bottom:28px;">GET IN TOUCH</div>
-
-    <!-- COMMUNITY (Telegram) -->
-    <div class="community">
-      <div>
-        <div class="community-badge"><span class="dot"></span>Join the community</div>
-        <h2 class="community-title">Built with players,<br>not just for them.</h2>
-        <p class="community-copy">TEKRISE is a <strong>community-first app</strong> — your feedback shapes what we build next, and we mean it. Hop into our Telegram group to share ideas, report what's not working, ask for a feature, or just talk tennis. Every voice in there directly steers the roadmap. We'd genuinely love to have you. 🎾</p>
-        <a class="tg-btn" href="https://t.me/+8s8jccOt0UswNWY1" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-          Join on Telegram
-        </a>
-      </div>
-      <div class="community-qr">
-        <img src="images/telegram-qr.png" alt="Scan to join the TEKRISE Telegram community" width="180" height="180">
-        <span>Scan to join</span>
-      </div>
-    </div>
-
-    <div class="contact-grid">
-      <div class="contact-l">
+    </section>
+    <section class="wrap work block" id="work" aria-labelledby="built">
+      <p class="eyebrow">Our work</p>
+      <h2 id="built">What we’ve built</h2>
+      <article class="project">
+        <div class="loop"><img loading="lazy" src="consultancy-assets/loop.svg" width="600" height="390" alt=""></div>
         <div>
-          <h2 class="sec-title" style="font-size:clamp(40px,4vw,62px);margin-bottom:18px;">We'd love<br>to hear<br>from you.</h2>
-          <p style="font-size:15px;line-height:1.6;color:var(--ink-soft);">Whether you're a player with feedback, a coach wanting to partner, or a journalist covering tennis tech — drop us a line.</p>
+          <h3>Self-Improving AI</h3>
+          <p>When a coding assistant solves a problem, it can forget the solution by the next session. Kris built an open-source tool that saves what worked and flags mistakes for review.</p>
+          <a class="text-link" href="https://github.com/kris5678/Self-Improving-AI">View on GitHub <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
         </div>
-        <div>
-          <div class="cmethod"><div class="cico">✉</div><div><div class="cml">General</div><div class="cmv"><a href="mailto:hello@tekrise.app">hello@tekrise.app</a></div></div></div>
-          <div class="cmethod"><div class="cico">🤝</div><div><div class="cml">Partnerships &amp; Clubs</div><div class="cmv"><a href="mailto:partnerships@tekrise.app">partnerships@tekrise.app</a></div></div></div>
-          <div class="cmethod"><div class="cico">🐛</div><div><div class="cml">Bug reports</div><div class="cmv"><a href="mailto:bugs@tekrise.app">bugs@tekrise.app</a></div></div></div>
+      </article>
+    </section>
+    <section class="wrap about block" id="about-us" aria-labelledby="kris">
+      <div>
+        <p class="eyebrow">About TEKRISE</p>
+        <h2 id="kris">Hi, I’m Kris Fan.</h2>
+        <p>Founder &amp; Principal AI Consultant</p>
+      </div>
+      <div class="bio">
+        <p>I’ve been building software for over 20 years. A lot of that work has been helping businesses get their systems to talk to each other.</p>
+        <p>When we meet, I’ll ask you to walk me through a task your team does regularly. Sometimes connecting two systems is enough. If AI could help, we’ll work out where it fits and what your team should check.</p>
+        <div class="links">
+          <a class="text-link" href="https://tekrise.app/kris">My experience <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+          <a class="text-link" href="https://www.linkedin.com/in/krisfan/">LinkedIn <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
         </div>
-        <!--div class="c-resp">
-          <div class="c-resp-ico">⚡</div>
-          <div>
-            <div class="c-resp-title">Usually reply within 24 hours</div>
-            <div class="c-resp-sub">MON–FRI · LONDON TIME</div>
-          </div>
-        </div-->
       </div>
-      <div class="contact-r">
-        <div class="form-title">Send us a message</div>
-        <form class="form-grid" onsubmit="handleSubmit(event)">
-          <div class="form-row">
-            <div class="ff"><label for="f-first">FIRST NAME</label><input id="f-first" type="text" placeholder="Alex"></div>
-            <div class="ff"><label for="f-last">LAST NAME</label><input id="f-last" type="text" placeholder="Kowalski"></div>
-          </div>
-          <div class="ff"><label for="f-email">EMAIL</label><input id="f-email" type="email" required placeholder="you@email.com"></div>
-          <div class="ff">
-            <span class="ff-label" id="role-label">I AM A...</span>
-            <div class="role-chips" role="group" aria-labelledby="role-label">
-              <button type="button" class="rchip on" aria-pressed="true" onclick="selectRole(this)">Player</button>
-              <button type="button" class="rchip" aria-pressed="false" onclick="selectRole(this)">Coach</button>
-              <button type="button" class="rchip" aria-pressed="false" onclick="selectRole(this)">Club</button>
-              <button type="button" class="rchip" aria-pressed="false" onclick="selectRole(this)">Press</button>
-              <button type="button" class="rchip" aria-pressed="false" onclick="selectRole(this)">Other</button>
-            </div>
-          </div>
-          <div class="ff"><label for="f-message">MESSAGE</label><textarea id="f-message" required placeholder="Tell us what's on your mind..."></textarea></div>
-          <button type="submit" class="btn-hero" style="width:100%;justify-content:space-between;" id="submit-btn">
-            <span>SEND MESSAGE</span><span class="arr">→</span>
-          </button>
-          <div id="form-status" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--ink-soft);min-height:14px;"></div>
-        </form>
+    </section>
+    <section class="contact block" id="enquire" aria-labelledby="talk">
+      <div class="wrap">
+        <p class="eyebrow">Get in touch</p>
+        <h2 id="talk">What would you like to spend less time on?</h2>
+        <p>Tell Kris how you handle it today. A short email is enough.</p>
+        <a class="button" href="mailto:hello@tekrise.app">hello@tekrise.app <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+        <p class="availability">Online consultations across Australia and worldwide.<br>In-person meetings in Sydney by arrangement.</p>
       </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="TEKRISE home"><img src="consultancy-assets/wordmark.webp" alt="TEKRISE" width="2172" height="724"></a>
+      <a class="linkedin" href="https://www.linkedin.com/in/krisfan/">LinkedIn</a>
+      <a class="text-link" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
     </div>
-  </div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">
-    <div class="footer-mark">
-      <svg width="28" height="28" viewBox="0 0 120 120" aria-hidden="true">
-        <defs><clipPath id="fbc"><circle cx="60" cy="60" r="54"/></clipPath></defs>
-        <circle cx="60" cy="60" r="54" fill="#a2d147"/>
-        <g clip-path="url(#fbc)">
-          <path d="M 12 25 Q 60 60 12 95" fill="none" stroke="#fafaf7" stroke-width="5.6" stroke-linecap="round"/>
-          <path d="M 108 25 Q 60 60 108 95" fill="none" stroke="#fafaf7" stroke-width="5.6" stroke-linecap="round"/>
-        </g>
-        <path d="M 44.9 46.2 L 74.1 46.2 L 74.1 53.6 L 64.1 53.6 L 64.1 77.2 L 54.8 77.2 L 54.8 53.6 L 44.9 53.6 Z" fill="#0a0e0a"/>
-      </svg>
-    </div>
-    <span class="footer-wm">TEKRISE</span>
-  </div>
-  <div class="footer-copy">© <span data-site-year>2026</span> TEKRISE · AI TENNIS SWING ANALYSIS</div>
-  <div class="footer-links">
-    <a href="/guides/">Guides</a>
-    <a href="/faq">FAQ</a>
-    <a href="/privacy">Privacy</a>
-    <a href="/terms">Terms</a>
-    <a href="/delete-account">Delete Account</a>
-  </div>
-</footer>
-
-<script>
-function setPricing(annual) {
-  document.getElementById('tmo').classList.toggle('on', !annual);
-  document.getElementById('tyr').classList.toggle('on',  annual);
-  document.getElementById('pro-price').textContent   = annual ? '$8'  : '$12';
-  document.getElementById('coach-price').textContent = annual ? '$19' : '$29';
-}
-function selectRole(el) {
-  document.querySelectorAll('.rchip').forEach(c => {
-    c.classList.toggle('on', c === el);
-    c.setAttribute('aria-pressed', String(c === el));
-  });
-}
-function toggleFaq(btn) {
-  const isOpen = btn.parentElement.classList.toggle('open');
-  btn.setAttribute('aria-expanded', String(isOpen));
-}
-function toggleMobileNav(btn) {
-  const nav = btn.closest('nav');
-  const isOpen = nav.classList.toggle('open');
-  btn.setAttribute('aria-expanded', String(isOpen));
-  btn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-}
-function closeMobileNav() {
-  const nav = document.querySelector('nav');
-  const btn = document.querySelector('.mobile-menu-btn');
-  if (!nav || !btn) return;
-  nav.classList.remove('open');
-  btn.setAttribute('aria-expanded', 'false');
-  btn.setAttribute('aria-label', 'Open menu');
-}
-async function handleSubmit(e) {
-  e.preventDefault();
-  const btn = document.getElementById('submit-btn');
-  const status = document.getElementById('form-status');
-  const selectedRole = document.querySelector('.rchip.on');
-  const payload = {
-    first_name: document.getElementById('f-first').value.trim() || null,
-    last_name:  document.getElementById('f-last').value.trim()  || null,
-    email:      document.getElementById('f-email').value.trim(),
-    role:       selectedRole ? selectedRole.textContent.trim() : null,
-    message:    document.getElementById('f-message').value.trim(),
-  };
-  btn.disabled = true;
-  status.style.color = 'var(--ink-soft)';
-  status.textContent = 'SENDING…';
-  // try/catch: if supabase-js failed to load, supabaseClient() throws and the
-  // button would stay disabled on "SENDING…" forever.
-  let error;
-  try {
-    ({ error } = await supabaseClient().from('feedback').insert(payload));
-  } catch (err) {
-    error = err;
-  }
-  if (error) {
-    btn.disabled = false;
-    status.style.color = 'var(--coral)';
-    status.textContent = 'COULD NOT SEND — PLEASE EMAIL US INSTEAD.';
-    console.error('Feedback insert failed:', error);
-    return;
-  }
-  btn.innerHTML = '<span>MESSAGE SENT ✓</span><span style="color:var(--lime)">→</span>';
-  btn.style.background = 'var(--mint)';
-  btn.style.color = 'var(--ink)';
-  status.style.color = 'var(--mint)';
-  status.textContent = 'Thanks! We have received your message and will get back to you as soon as we can.';
-  setTimeout(() => {
-    btn.disabled = false;
-    btn.innerHTML = '<span>SEND MESSAGE</span><span class="arr">→</span>';
-    btn.style.background = '';
-    btn.style.color = '';
-    status.textContent = '';
-    e.target.reset();
-    selectRole(document.querySelector('.rchip'));
-  }, 4000);
-}
-</script>
-<!-- DONATIONS — handled entirely by Ko-fi. No card data ever touches this site. -->
-<script>
-  // Every "Back us / Pledge" button calls this and opens your Ko-fi page.
-  // (The old tiers still call openPledge(name, amount, ...) — the args are
-  // ignored; all routes lead to the single Ko-fi donation page.)
-  function openPledge() {
-    if (!KOFI_URL) {
-      alert('Donation link not set up yet.\n\nSet KOFI_URL at the top of index.html to your Ko-fi page.');
-      return;
-    }
-    window.open(KOFI_URL, '_blank', 'noopener');
-  }
-  // Graceful fallback: any app screenshot that hasn't been added yet
-  // collapses to a styled placeholder instead of a broken-image icon.
-  document.querySelectorAll('.screen-frame img').forEach(img => {
-    img.addEventListener('error', () => {
-      const frame = img.closest('.screen-frame');
-      if (frame) frame.classList.add('screen-ph');
-      img.remove();
-    });
-  });
-</script>
-
+  </footer>
 </body>
 </html>
